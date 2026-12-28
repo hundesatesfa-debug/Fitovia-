@@ -12,7 +12,12 @@ Live site: https://fitovia-rho.vercel.app/
 - Resize passport and visa photos
 - Resize and clean up signatures
 - Convert JPG, PNG, and WebP images
-- Reduce PDF file size
+- Merge PDFs and images into one PDF
+- Turn document scans/images into a clean PDF
+- Extract, delete, rotate, and reorder PDF pages
+- Sign a PDF by drawing, typing, or uploading a signature
+- Reduce a PDF to an exact KB/MB target
+- Convert files: PDF to Word, Word to PDF, PDF to JPG/PNG/text, Excel/CSV/JSON, EPUB, HTML, Markdown, and more
 
 ## Privacy
 
