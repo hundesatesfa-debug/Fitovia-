@@ -421,6 +421,8 @@ input[type="date"]{width:100%;min-height:48px;border:1.5px solid var(--line);bor
       </ul>
       <button id="shareFitovia" type="button" style="margin-top:22px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid rgba(94,224,184,.55);border-radius:999px;background:rgba(94,224,184,.12);color:#fff;font-weight:800;cursor:pointer">Share / copy link</button>
       <span id="shareFitoviaStatus" role="status" aria-live="polite" style="margin-left:10px;color:#b9f4df;font-weight:700"></span>
+      <button id="offlineFitovia" type="button" style="margin-top:22px;margin-left:10px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:transparent;color:#fff;font-weight:800;cursor:pointer">Save for offline</button>
+      <span id="offlineFitoviaStatus" role="status" aria-live="polite" style="margin-left:10px;color:#b9f4df;font-weight:700"></span>
     </div>
   </div>
 </header>
@@ -8574,6 +8576,48 @@ if(langSelect) langSelect.addEventListener("change", function(){
 
 <script>
 (function(){var btn=document.getElementById('shareFitovia');var status=document.getElementById('shareFitoviaStatus');if(!btn)return;btn.addEventListener('click',async function(){var url='https://fitovia-rho.vercel.app/';try{if(navigator.share){await navigator.share({title:'Fitovia — Make any file fit the upload limit',text:'Free private tools to fit photos, signatures, PDFs and documents to upload limits. No sign-up, no uploads.',url:url});status.textContent='Thanks for sharing!';}else if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);status.textContent='Link copied';}else{window.prompt('Copy this link:',url);}}catch(e){if(e&&e.name!=='AbortError'){try{await navigator.clipboard.writeText(url);status.textContent='Link copied';}catch(_){window.prompt('Copy this link:',url);}}}});})();
+</script>
+<script>
+(function(){
+  var deferredPrompt=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;});
+  var btn=document.getElementById('offlineFitovia');
+  var status=document.getElementById('offlineFitoviaStatus');
+  if(!btn) return;
+  function setStatus(t){ if(status) status.textContent=t; }
+  if(!navigator.onLine) setStatus('You are offline — tools still work.');
+  window.addEventListener('offline',function(){setStatus('Offline — tools still work.');});
+  window.addEventListener('online',function(){setStatus('Back online.');});
+  btn.addEventListener('click',async function(){
+    setStatus('Saving all tools for offline…');
+    try{
+      if('serviceWorker' in navigator){
+        var reg=await navigator.serviceWorker.register('/sw.js');
+        await navigator.serviceWorker.ready;
+        var done=new Promise(function(resolve){
+          var timer=setTimeout(resolve,20000);
+          navigator.serviceWorker.addEventListener('message',function handler(ev){
+            if(ev.data&&ev.data.type==='PRECACHE_DONE'){clearTimeout(timer);navigator.serviceWorker.removeEventListener('message',handler);resolve(ev.data);}
+          });
+        });
+        var target=(reg.active||reg.waiting||reg.installing||navigator.serviceWorker.controller);
+        if(target) target.postMessage({type:'PRECACHE_ALL'});
+        var result=await done;
+        if(result&&result.ok) setStatus('Saved for offline ('+result.ok+'/'+result.total+').');
+        else setStatus('Saved for offline.');
+      } else {
+        setStatus('Offline saving is not supported in this browser.');
+      }
+      if(deferredPrompt){
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt=null;
+      }
+    }catch(e){
+      setStatus('Could not save offline yet — keep this tab open and try again.');
+    }
+  });
+})();
 </script>
 </body>
 </html>
