@@ -6461,46 +6461,7 @@ function blocksToHtml(blocks, title){
     escHtml(title || "Converted by Passovia") + "</title>\n" +
     "<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6}" +
     "table{border-collapse:collapse}td,th{border:1px solid #999;padding:6px 10px;text-align:left}" +
-    "img{max-width:100%}</style>\n</head>\n<body>\n" + body + "\n
-<script>
-(function(){
-  var deferredInstall=null;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;});
-  var shareBtn=document.getElementById('shareBtn'),shareStatus=document.getElementById('shareStatus');
-  if(shareBtn)shareBtn.addEventListener('click',async function(){
-    var url='https://fitovia-rho.vercel.app/';
-    try{
-      if(navigator.share){await navigator.share({title:'Passovia — Make any file pass the upload limit',url:url});}
-      else{await navigator.clipboard.writeText(url);if(shareStatus)shareStatus.textContent='Link copied: '+url;}
-    }catch(e){ if(shareStatus&&e&&e.name!=='AbortError')shareStatus.textContent=url; }
-  });
-  var offBtn=document.getElementById('offlineBtn'),offStatus=document.getElementById('offlineStatus');
-  function setOff(t){if(offStatus)offStatus.textContent=t;}
-  if('serviceWorker' in navigator){
-    navigator.serviceWorker.addEventListener('message',function(e){
-      if(e.data&&e.data.type==='PRECACHE_DONE'){
-        setOff('Saved for offline ('+e.data.ok+'/'+e.data.total+')');
-        if(deferredInstall){deferredInstall.prompt();deferredInstall=null;}
-      }
-    });
-    window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
-  }
-  if(offBtn)offBtn.addEventListener('click',async function(){
-    if(!('serviceWorker' in navigator)){setOff('Offline save is not supported in this browser.');return;}
-    setOff('Saving for offline…');
-    try{
-      var reg=await navigator.serviceWorker.register('/sw.js');
-      var sw=reg.active||reg.waiting||reg.installing;
-      if(!sw){var ready=await navigator.serviceWorker.ready;sw=ready.active;}
-      if(sw)sw.postMessage({type:'PRECACHE_ALL'});
-      else setOff('Service worker is starting — tap again in a moment.');
-    }catch(e){setOff('Could not save for offline in this browser.');}
-  });
-  function net(){ if(!navigator.onLine)setOff('Offline — tools still work.'); }
-  window.addEventListener('offline',net); net();
-})();
-</script>
-</body>\n</html>\n";
+    "img{max-width:100%}</style>\n</head>\n<body>\n" + body + "\n</body>\n</html>\n";
 }
 function blocksToMd(blocks){
   var out = [];
@@ -16040,6 +16001,44 @@ if(langSelect) langSelect.addEventListener("change", function(){
       });
     });
   }
+})();
+</script>
+<script>
+(function(){
+  var deferredInstall=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;});
+  var shareBtn=document.getElementById('shareBtn'),shareStatus=document.getElementById('shareStatus');
+  if(shareBtn)shareBtn.addEventListener('click',async function(){
+    var url='https://fitovia-rho.vercel.app/';
+    try{
+      if(navigator.share){await navigator.share({title:'Passovia — Make any file pass the upload limit',url:url});}
+      else{await navigator.clipboard.writeText(url);if(shareStatus)shareStatus.textContent='Link copied: '+url;}
+    }catch(e){ if(shareStatus&&e&&e.name!=='AbortError')shareStatus.textContent=url; }
+  });
+  var offBtn=document.getElementById('offlineBtn'),offStatus=document.getElementById('offlineStatus');
+  function setOff(t){if(offStatus)offStatus.textContent=t;}
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('message',function(e){
+      if(e.data&&e.data.type==='PRECACHE_DONE'){
+        setOff('Saved for offline ('+e.data.ok+'/'+e.data.total+')');
+        if(deferredInstall){deferredInstall.prompt();deferredInstall=null;}
+      }
+    });
+    window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});
+  }
+  if(offBtn)offBtn.addEventListener('click',async function(){
+    if(!('serviceWorker' in navigator)){setOff('Offline save is not supported in this browser.');return;}
+    setOff('Saving for offline…');
+    try{
+      var reg=await navigator.serviceWorker.register('/sw.js');
+      var sw=reg.active||reg.waiting||reg.installing;
+      if(!sw){var ready=await navigator.serviceWorker.ready;sw=ready.active;}
+      if(sw)sw.postMessage({type:'PRECACHE_ALL'});
+      else setOff('Service worker is starting — tap again in a moment.');
+    }catch(e){setOff('Could not save for offline in this browser.');}
+  });
+  function net(){ if(!navigator.onLine)setOff('Offline — tools still work.'); }
+  window.addEventListener('offline',net); net();
 })();
 </script>
 </body>
