@@ -1,4 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fitovia-rho.vercel.app/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/compress-image-to-20kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/compress-image-to-50kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/compress-image-to-100kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/compress-image-to-200kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/compress-image-to-500kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/passport-photo-35x45mm/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/passport-photo-under-50kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/signature-resize-300x100/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/signature-under-20kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/reduce-pdf-to-500kb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/reduce-pdf-to-1mb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/reduce-pdf-to-2mb/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/pdf-to-word/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/word-to-pdf/</loc></url>
+  <url><loc>https://fitovia-rho.vercel.app/heic-to-jpg/</loc></url>
 </urlset>

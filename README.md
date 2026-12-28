@@ -26,3 +26,16 @@ Files are processed locally in the visitor's browser. Fitovia does not upload se
 ## Feedback
 
 Please open an issue in this repository if a tool does not work as expected or if an upload requirement should be supported.
+
+## More tools
+
+- Application Pack: prepare photo, signature, and documents to portal rules and download a ZIP
+- Minimum/maximum KB ranges
+- HEIC/HEIF to JPG/PNG/PDF
+- Batch image compress/convert with ZIP
+- Passport background replacement and printable photo sheets
+- Photo metadata viewer/remover, DPI checker/fixer, and blur/redaction
+- PDF metadata editor/remover
+- QR code generator
+- ZIP create/extract and audio trim
+- More converters: PowerPoint, Excel, EPUB, SVG, subtitles, XML/YAML/JSON, and more
