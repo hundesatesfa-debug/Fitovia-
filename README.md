@@ -4,7 +4,7 @@
 
 Fitovia is a free, private, browser-based service that helps people prepare photos, signatures, and PDFs for visa, university, government, exam, and job application upload limits.
 
-Live site: https://getfitovia.vercel.app/
+Live site: https://fitovia-rho.vercel.app/
 
 ## Tools
 
