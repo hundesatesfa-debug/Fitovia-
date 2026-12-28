@@ -377,6 +377,8 @@ input[type="date"]{width:100%;min-height:48px;border:1.5px solid var(--line);bor
 .diritem .s{color:var(--muted);font-size:13.5px;display:block;margin-top:2px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b2e26">
 </head>
 <body>
 
@@ -4433,7 +4435,8 @@ function blocksToHtml(blocks, title){
     escHtml(title || "Converted by Fitovia") + "</title>\n" +
     "<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6}" +
     "table{border-collapse:collapse}td,th{border:1px solid #999;padding:6px 10px;text-align:left}" +
-    "img{max-width:100%}</style>\n</head>\n<body>\n" + body + "\n</body>\n</html>\n";
+    "img{max-width:100%}</style>\n</head>\n<body>\n" + body + "\n<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
+</body>\n</html>\n";
 }
 function blocksToMd(blocks){
   var out = [];
