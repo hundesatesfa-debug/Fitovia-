@@ -1,18 +1,36 @@
 {
-  "name": "Fitovia \u2014 Make any file fit the upload limit",
-  "short_name": "Fitovia",
-  "description": "Free private browser tools to fit photos, signatures, PDFs and documents to upload limits. No sign-up, no uploads.",
+  "name": "Passovia — Make any file pass the upload limit",
+  "short_name": "Passovia",
+  "description": "Free private browser tools to make photos, signatures, PDFs and videos pass upload limits. No sign-up, no uploads.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0b2e26",
-  "theme_color": "#0b2e26",
+  "background_color": "#0d2c23",
+  "theme_color": "#0d2c23",
   "icons": [
     {
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Application Pack",
+      "url": "/?tool=pack"
+    },
+    {
+      "name": "Compress to 50 KB",
+      "url": "/?tool=compress&kb=50"
+    },
+    {
+      "name": "PDF tools",
+      "url": "/?tool=pdf"
+    },
+    {
+      "name": "Video shrinker",
+      "url": "/?tool=video"
     }
   ]
 }
