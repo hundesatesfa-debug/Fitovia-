@@ -15958,6 +15958,7 @@ function applyLanguage(lang){
   if(toolSearch) toolSearch.placeholder = dict.search;
   document.documentElement.lang = lang;
 }
+applyLanguage("en");
 var langSelect = $("langSelect");
 if(langSelect) langSelect.addEventListener("change", function(){
   applyLanguage(langSelect.value);
