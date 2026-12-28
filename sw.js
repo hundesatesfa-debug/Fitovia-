@@ -1,4 +1,4 @@
-const CACHE='fitovia-v2';
+const CACHE='fitovia-v3';
 const PRECACHE=["/", "/index.html", "/manifest.webmanifest", "/icon.svg", "/assets/pdf.min.js", "/assets/pdf.worker.min.js", "/assets/jspdf.umd.min.js", "/assets/pdf-lib.min.js", "/assets/heic2any.min.js", "/assets/qrcode.min.js", "/compress-image-to-20kb/", "/compress-image-to-50kb/", "/compress-image-to-100kb/", "/compress-image-to-200kb/", "/compress-image-to-500kb/", "/passport-photo-35x45mm/", "/passport-photo-under-50kb/", "/signature-resize-300x100/", "/signature-under-20kb/", "/reduce-pdf-to-500kb/", "/reduce-pdf-to-1mb/", "/reduce-pdf-to-2mb/", "/pdf-to-word/", "/word-to-pdf/", "/heic-to-jpg/"];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
