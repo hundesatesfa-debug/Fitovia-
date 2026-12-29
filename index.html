@@ -889,6 +889,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
 .block.slim{padding:30px 0 6px}
 .slim-card{max-width:560px;margin:0 auto;text-align:center}
 .slim-card .telebirr{justify-content:center}
+.support-anywhere{margin-top:12px}
 .faq-all>summary{font-size:20px;font-weight:700;cursor:pointer;min-height:48px;
   display:flex;align-items:center;letter-spacing:-.02em}
 .footer-slim{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:26px 0 34px}
@@ -4177,11 +4178,13 @@ Injera firfir | 250</textarea></div>
   <div class="wrap">
     <div class="support-card slim-card">
       <h2>Support Passovia</h2>
-      <p data-i18n="supportLine">Free forever. Support via Telebirr if it helped.</p>
+      <p data-i18n="supportLine">Free forever. Support if it helped.</p>
       <div class="telebirr">
         <span class="mono" id="telebirrNumber">Telebirr: 0978097201</span>
         <button class="btn small" type="button" id="copyTelebirr">Copy</button>
       </div>
+      <a class="btn primary support-anywhere" id="supportAnywhere" href="https://passovia.gumroad.com/l/support-passovia" target="_blank" rel="noopener noreferrer">Support from anywhere</a>
+      <p class="hint">Card or PayPal · Gumroad</p>
       <p class="hint" id="copyTelebirrHint" role="status" aria-live="polite"></p>
     </div>
   </div>
@@ -15914,32 +15917,32 @@ var I18N_MORE = {
 var I18N_EXTRA = {
   am: {nav:["መሣሪያዎች","የማመልከቻ ጥቅል","የPDF መሣሪያዎች","ግላዊነት","ተደጋጋሚ ጥያቄዎች"],
     cta:"ጥቅል ጀምር", dirTitle:"እያንዳንዱ መሣሪያ በአንድ ንክኪ",
-    support:"Passovia ነፃ ነው። ጊዜ ከቆጠበልዎት በTelebirr መደገፍ ይችላሉ።",
+    support:"Passovia ነፃ ነው። ጊዜ ከቆጠበልዎት መደገፍ ይችላሉ።", supportAnywhere:"ከየትም ቦታ ይደግፉ",
     tabsExtra:{studio:"የዲዛይን ስቱዲዮ", business:"የንግድ ሰሪ"}},
   om: {nav:["Meeshaalee","Paakeejii iyyannoo","Meeshaalee PDF","Dhuunfaa","Gaaffiiwwan"],
     cta:"Paakeejii jalqabi", dirTitle:"Meeshaa hundi tuqa tokkoon",
-    support:"Passovia bilisa. Yeroo siif qusateera yoo ta'e, Telebirr dhaan deeggaruu dandeessa.",
+    support:"Passovia bilisa. Yeroo siif qusateera yoo ta'e, deeggaruu dandeessa.", supportAnywhere:"Bakka kamirraayyuu deeggari",
     tabsExtra:{studio:"Istuu diizayinii", business:"Hojjetaa daldalaa"}},
   es: {nav:["Herramientas","Pack de solicitud","Herramientas PDF","Privacidad","Preguntas frecuentes"],
     cta:"Empezar un pack", dirTitle:"Todas las herramientas, a un toque",
-    support:"Passovia es gratis. Si te ahorró tiempo, puedes apoyarlo por Telebirr.",
+    support:"Passovia es gratis. Si te ahorró tiempo, puedes apoyarlo.", supportAnywhere:"Apoya desde cualquier lugar",
     tabsExtra:{studio:"Estudio de diseño", business:"Para negocios"}},
   fr: {nav:["Outils","Pack de candidature","Outils PDF","Confidentialité","FAQ"],
     cta:"Commencer un pack", dirTitle:"Tous les outils, en un toucher",
-    support:"Passovia est gratuit. S'il vous a fait gagner du temps, vous pouvez le soutenir via Telebirr.",
+    support:"Passovia est gratuit. S'il vous a fait gagner du temps, vous pouvez le soutenir.", supportAnywhere:"Soutenir depuis n'importe où",
     tabsExtra:{studio:"Studio de design", business:"Pour les pros"}},
   zh: {nav:["工具","申请资料包","PDF 工具","隐私","常见问题"],
     cta:"开始制作资料包", dirTitle:"所有工具，一键直达",
-    support:"Passovia 免费使用。如果它为你节省了时间，欢迎通过 Telebirr 支持。"},
+    support:"Passovia 免费使用。如果它为你节省了时间，欢迎支持它。", supportAnywhere:"随处支持"},
   pt: {nav:["Ferramentas","Pack de candidatura","Ferramentas PDF","Privacidade","Perguntas frequentes"],
     cta:"Começar um pack", dirTitle:"Todas as ferramentas, a um toque",
-    support:"O Passovia é grátis. Se lhe poupou tempo, pode apoiá-lo via Telebirr."},
+    support:"O Passovia é grátis. Se lhe poupou tempo, pode apoiá-lo.", supportAnywhere:"Apoiar de qualquer lugar"},
   ru: {nav:["Инструменты","Пакет заявления","Инструменты PDF","Конфиденциальность","Вопросы"],
     cta:"Создать пакет", dirTitle:"Все инструменты в одно касание",
-    support:"Passovia бесплатен. Если он сэкономил вам время, вы можете поддержать его через Telebirr."},
+    support:"Passovia бесплатен. Если он сэкономил вам время, вы можете поддержать его.", supportAnywhere:"Поддержать из любой страны"},
   ar: {nav:["الأدوات","حزمة الطلب","أدوات PDF","الخصوصية","الأسئلة الشائعة"],
     cta:"ابدأ حزمة", dirTitle:"كل الأدوات بلمسة واحدة",
-    support:"Passovia مجاني. إذا وفّر عليك الوقت، يمكنك دعمه عبر Telebirr."}
+    support:"Passovia مجاني. إذا وفّر عليك الوقت، يمكنك دعمه.", supportAnywhere:"ادعم من أي مكان"}
 };
 (function(){
   var originals = null;
@@ -15948,6 +15951,7 @@ var I18N_EXTRA = {
     var navLinks = document.querySelectorAll(".nav-links a");
     var dirTitle = document.querySelector("#directory .sec-head h2");
     var support = document.querySelector("[data-i18n='supportLine']");
+    var supportAnywhere = document.getElementById("supportAnywhere");
     var cta = document.querySelector(".nav-cta");
     var heroH1 = document.querySelector(".hero h1");
     var heroLede = document.querySelector(".hero .lede");
@@ -15961,6 +15965,7 @@ var I18N_EXTRA = {
       nav:Array.prototype.map.call(navLinks, function(a){ return a.textContent; }),
       dirTitle:dirTitle ? dirTitle.textContent : "",
       support:support ? support.textContent : "",
+      supportAnywhere:supportAnywhere ? supportAnywhere.textContent : "",
       cta:cta ? cta.textContent : "",
       heroTitle:heroH1 ? heroH1.innerHTML : "",
       heroLede:heroLede ? heroLede.textContent : "",
@@ -15978,12 +15983,15 @@ var I18N_EXTRA = {
     var navLinks = document.querySelectorAll(".nav-links a");
     var dirTitle = document.querySelector("#directory .sec-head h2");
     var support = document.querySelector("[data-i18n='supportLine']");
+    var supportAnywhere = document.getElementById("supportAnywhere");
     var cta = document.querySelector(".nav-cta");
     navLinks.forEach(function(a, i){
       a.textContent = extra && extra.nav[i] ? extra.nav[i] : orig.nav[i];
     });
     if(dirTitle) dirTitle.textContent = extra ? extra.dirTitle : orig.dirTitle;
     if(support) support.textContent = extra ? extra.support : orig.support;
+    if(supportAnywhere) supportAnywhere.textContent =
+      extra && extra.supportAnywhere ? extra.supportAnywhere : orig.supportAnywhere;
     if(cta) cta.textContent = extra ? extra.cta : orig.cta;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     // new-language hero/tabs (the base system doesn't know these yet)
