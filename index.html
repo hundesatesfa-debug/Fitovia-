@@ -10049,8 +10049,10 @@ async function auLoad(file){
     var AC = window.AudioContext || window.webkitAudioContext;
     if(!AC) throw new Error("This browser can’t decode audio. Try a current Chrome, Edge, Firefox or Safari.");
     var ctx = new AC();
-    var buffer = await ctx.decodeAudioData(await file.arrayBuffer());
-    await ctx.close();
+    var buffer = await stageTimeout(
+      (async function(){ return ctx.decodeAudioData(await file.arrayBuffer()); })(),
+      60000, "Decoding that audio file");
+    try{ await ctx.close(); }catch(e2){}
     au.file = file; au.buffer = buffer;
     $("auName").textContent = file.name;
     $("auFacts").textContent = fmtBytes(file.size) + " · " + buffer.duration.toFixed(1) +
@@ -10068,8 +10070,9 @@ async function auLoad(file){
   }catch(e){
     au.file = null; au.buffer = null; $("auGo").disabled = true;
     setStatus($("auStatus"), "error", "Couldn’t open that audio",
+      e.stageTimeout ? e.message + " The file may be damaged or too long for this device — try a shorter clip." :
       /decode|Encoding/i.test(e.message || "") ?
-        "Your browser couldn’t decode that format. MP3, WAV, M4A and OGG usually work." : e.message);
+        "Your browser couldn’t decode that format (" + e.message + "). MP3, WAV, M4A and OGG usually work." : e.message);
   }
 }
 wireDrop($("auDrop"), $("auFile"), auLoad);
@@ -10105,7 +10108,10 @@ $("auGo").addEventListener("click", async function(){
     var speed = parseFloat($("auSpeed") ? $("auSpeed").value : "1") || 1;
     var format = $("auFormat") ? $("auFormat").value : "wav";
     var extraBuffers = (typeof auExtra !== "undefined" ? auExtra : []).map(function(it){ return it.buffer; });
-    var rendered = await renderAudio(au.buffer, start, end, rate, channels, speed, extraBuffers);
+    btn.textContent = "Preparing audio…";
+    var rendered = await stageTimeout(
+      renderAudio(au.buffer, start, end, rate, channels, speed, extraBuffers),
+      120000, "Preparing the audio");
     var outDur = rendered.duration;
     var blob, ext, badge, noteExtra = "";
     if(format === "mp3"){
@@ -10118,8 +10124,20 @@ $("auGo").addEventListener("click", async function(){
         noteExtra = " Bitrate chosen (" + kbps + " kbps) to land under " + targetKB + " KB" +
           (want < 8 ? " — even 8 kbps can’t reach that target for this length; trim more or speed up." : ".");
       }
-      blob = await encodeMp3(rendered, kbps);
-      ext = "mp3"; badge = "MP3 " + kbps + " kbps ✓";
+      try{
+        blob = await encodeMp3(rendered, kbps, {onProgress:function(f){
+          btn.textContent = "Encoding MP3 " + Math.round(f * 100) + "%";
+        }});
+        ext = "mp3"; badge = "MP3 " + kbps + " kbps ✓";
+      }catch(mp3Err){
+        btn.textContent = "MP3 failed — making WAV…";
+        blob = await encodeWavAsync(rendered, {onProgress:function(f){
+          btn.textContent = "Encoding WAV " + Math.round(f * 100) + "%";
+        }});
+        ext = "wav"; badge = "WAV ✓";
+        noteExtra += " MP3 encoding failed (" + (mp3Err.message || mp3Err) +
+          "), so this was saved as WAV instead — it plays everywhere but is larger.";
+      }
     } else if(format === "ogg"){
       var ogg = await encodeOgg(rendered);
       blob = ogg.blob; ext = ogg.ext; badge = ext.toUpperCase() + " ✓";
@@ -11258,22 +11276,34 @@ $("vdAudioBtn").addEventListener("click", async function(){
   var btn = $("vdAudioBtn"); vd.busy = true; busy(btn, true, "Extracting…");
   try{
     var range = vdRange();
-    var AC = window.AudioContext || window.webkitAudioContext;
-    var ctx = new AC();
-    var buffer;
-    try{
-      buffer = await ctx.decodeAudioData(await vd.file.arrayBuffer());
-    }catch(e){
-      throw new Error("This browser couldn’t decode the audio track of that video. MP4/MOV audio usually works in Chrome and Safari.");
-    }
-    await ctx.close();
-    var rendered = await renderAudio(buffer, range.start, Math.min(range.end, buffer.duration), 44100, 2, 1);
-    var blob = await encodeMp3(rendered, 128);
-    vdShowResult(blob, baseName(vd.file.name) + "-audio.mp3", "MP3 ✓",
-      range.len.toFixed(1) + " s · 128 kbps",
-      "Audio extracted from the kept part as a 128 kbps MP3.");
-    clearStatus($("vdStatus"));
-  }catch(e){ setStatus($("vdStatus"), "error", "Couldn’t extract the audio", e.message); }
+    if(range.len <= 0.1)
+      throw new Error("Start must be before end (the clip is " +
+        fmtClock(vd.duration) + " long).");
+    var out = await extractAudioFromVideo(vd.file, {
+      kind:"mp3", kbps:128, start:range.start, end:range.end,
+      expectedDuration:vd.duration,
+      onStage:function(text, frac){
+        btn.textContent = text;
+        setProgress("vdProgress", frac);
+        setStatus($("vdStatus"), "info", text,
+          "Keep this tab in front — a long clip can take a minute on a phone.");
+      }
+    });
+    setProgress("vdProgress", null);
+    vdShowResult(out.blob, baseName(vd.file.name) + "-audio." + out.ext,
+      out.ext.toUpperCase() + " ✓",
+      out.duration.toFixed(1) + " s" + (out.ext === "mp3" ? " · 128 kbps" : "") +
+        " · " + (out.rate / 1000) + " kHz " + (out.channels === 1 ? "mono" : "stereo"),
+      out.fallbackReason ?
+        "MP3 encoding failed (" + out.fallbackReason + "), so the audio was saved as WAV instead — it plays everywhere but is larger." :
+        "Audio extracted from the kept part as a 128 kbps MP3.");
+    if(out.fallbackReason)
+      setStatus($("vdStatus"), "warn", "Saved as WAV instead of MP3", out.fallbackReason);
+    else clearStatus($("vdStatus"));
+  }catch(e){
+    setProgress("vdProgress", null);
+    setStatus($("vdStatus"), "error", "Couldn’t extract the audio", e.message);
+  }
   vd.busy = false; busy(btn, false);
 });
 /* --- minimal GIF89a encoder (fixed 3-3-2 palette + ordered dither) --- */
@@ -13401,15 +13431,72 @@ function buildPptx(images){
 
 /* ================= AUDIO STUDIO (MP3 / merge / speed / target) ================= */
 var auExtra = []; // [{file, buffer}] appended after the main trimmed clip
-var lamePromise = null;
-function loadLame(){
-  if(window.lamejs && window.lamejs.Mp3Encoder) return Promise.resolve(window.lamejs);
-  if(!lamePromise){
-    lamePromise = loadScript("assets/lame.min.js").then(function(){
-      if(!window.lamejs || !window.lamejs.Mp3Encoder)
-        throw new Error("The MP3 encoder didn’t load. Reload the page and try again.");
-      return window.lamejs;
+/* A stage that never settles must not leave the UI on "Extracting…"
+   forever: race it against a timeout and name the stage that stalled. */
+function stageTimeout(promise, ms, label){
+  return new Promise(function(resolve, reject){
+    var done = false;
+    var timer = setTimeout(function(){
+      if(done) return; done = true;
+      var e = new Error(label + " timed out after " + Math.round(ms / 1000) + " seconds.");
+      e.stageTimeout = true; reject(e);
+    }, ms);
+    Promise.resolve(promise).then(function(v){
+      if(done) return; done = true; clearTimeout(timer); resolve(v);
+    }, function(e){
+      if(done) return; done = true; clearTimeout(timer); reject(e);
     });
+  });
+}
+/* Yield with setTimeout, never requestAnimationFrame: rAF stops firing
+   when the tab is backgrounded or the screen locks, which froze long
+   MP3 encodes mid-loop with no way to resume. */
+function yieldToUi(){ return new Promise(function(r){ setTimeout(r, 0); }); }
+var lamePromise = null, lameOk = false;
+function lameSmokeTest(){
+  try{
+    var t = new window.lamejs.Mp3Encoder(1, 44100, 64);
+    t.encodeBuffer(new Int16Array(1152)); t.flush();
+    return null;
+  }catch(e){ return e; }
+}
+function loadLame(){
+  if(window.lamejs && window.lamejs.Mp3Encoder && lameOk)
+    return Promise.resolve(window.lamejs);
+  if(!lamePromise){
+    lamePromise = (async function(){
+      /* If a copy is already on the page, test it first; otherwise load
+         the bundled asset. A failed or stalled load (stuck connection,
+         poisoned offline cache) is retried once with a cache-busting
+         query, and every failure says exactly what happened instead of
+         leaving the promise pending forever. */
+      var srcs = (window.lamejs && window.lamejs.Mp3Encoder) ?
+        [null, "assets/lame.min.js"] :
+        ["assets/lame.min.js", "assets/lame.min.js"];
+      var errors = [];
+      for(var i = 0; i < srcs.length; i++){
+        var src = srcs[i];
+        try{
+          if(src) await stageTimeout(loadScript(src), 15000,
+            "Loading the MP3 encoder (" + src + ")");
+          if(!window.lamejs || !window.lamejs.Mp3Encoder)
+            throw new Error("The MP3 encoder file" + (src ? " (" + src + ")" : "") +
+              " loaded but didn’t initialise — the cached copy may be damaged.");
+          var smokeErr = lameSmokeTest();
+          if(smokeErr)
+            throw new Error("The MP3 encoder loaded but failed to initialise: " +
+              (smokeErr.message || smokeErr));
+          lameOk = true;
+          return window.lamejs;
+        }catch(e){
+          errors.push(e.stageTimeout ?
+            "Loading the MP3 encoder (" + src + ") stalled — the connection or offline cache may be stuck." :
+            (e.message || String(e)));
+        }
+      }
+      throw new Error("Couldn’t load the MP3 encoder. " +
+        errors.map(function(m){ return /[.!?]$/.test(m) ? m : m + "."; }).join(" "));
+    })();
     lamePromise.catch(function(){ lamePromise = null; });
   }
   return lamePromise;
@@ -13433,31 +13520,193 @@ async function renderAudio(buffer, start, end, rate, channels, speed, extraBuffe
   });
   return ctx.startRendering();
 }
-async function encodeMp3(buffer, kbps){
+/* Chunked MP3 encode. The old version converted the whole recording to
+   Int16 copies up front (a 5-minute stereo clip: ~26M samples converted
+   in one synchronous loop, on top of the decoded + resampled float
+   buffers) and only yielded every 400 blocks via requestAnimationFrame.
+   On a phone that froze the page for minutes behind a static
+   "Extracting…" label. Now: convert one 1152-sample block at a time,
+   resample in 20-second slices when needed (never a second full-length
+   buffer), yield to the UI every ~50 ms of work, and report progress. */
+async function encodeMp3(buffer, kbps, opts){
+  opts = opts || {};
+  if(!buffer || !buffer.length || !buffer.numberOfChannels)
+    throw new Error("No decoded audio to encode — the audio track is empty.");
   var lame = await loadLame();
-  var channels = Math.min(2, buffer.numberOfChannels);
-  var enc = new lame.Mp3Encoder(channels, buffer.sampleRate, kbps);
-  function toInt16(data){
-    var out = new Int16Array(data.length);
-    for(var i = 0; i < data.length; i++){
-      var s = Math.max(-1, Math.min(1, data[i]));
-      out[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+  var channels = Math.max(1, Math.min(2, opts.channels || buffer.numberOfChannels));
+  var rate = opts.targetRate || buffer.sampleRate;
+  if([8000,11025,12000,16000,22050,24000,32000,44100,48000].indexOf(rate) < 0)
+    rate = 44100; // rates LAME cannot encode are resampled to 44.1 kHz
+  kbps = Math.max(8, Math.min(320, Math.round(kbps) || 128));
+  var start = Math.max(0, opts.start || 0);
+  var end = Math.min(buffer.duration, opts.end == null ? buffer.duration : opts.end);
+  if(!(end > start))
+    throw new Error("Nothing to encode — the kept part is empty (" +
+      start.toFixed(1) + "–" + end.toFixed(1) + " s).");
+  var enc;
+  try{ enc = new lame.Mp3Encoder(channels, rate, kbps); }
+  catch(e){
+    throw new Error("The MP3 encoder failed to start (" + channels + " channel(s), " +
+      rate + " Hz, " + kbps + " kbps): " + (e.message || e));
+  }
+  var chunks = [], totalBytes = 0, BLOCK = 1152;
+  var leftBlock = new Int16Array(BLOCK), rightBlock = new Int16Array(BLOCK);
+  var totalSec = end - start, lastPct = -1, lastYield = Date.now();
+  function report(doneSec){
+    if(!opts.onProgress) return;
+    var pct = Math.floor(Math.min(1, doneSec / totalSec) * 100);
+    if(pct !== lastPct){ lastPct = pct; opts.onProgress(pct / 100); }
+  }
+  async function encodeFrames(src, fromFrame, toFrame, doneSecBefore){
+    var chans = [];
+    for(var c = 0; c < channels; c++)
+      chans.push(src.getChannelData(Math.min(c, src.numberOfChannels - 1)));
+    var blocks = 0;
+    for(var i = fromFrame; i < toFrame; i += BLOCK){
+      var n = Math.min(BLOCK, toFrame - i);
+      for(var c2 = 0; c2 < channels; c2++){
+        var data = chans[c2], out = c2 === 0 ? leftBlock : rightBlock;
+        for(var j = 0; j < n; j++){
+          var s = data[i + j];
+          s = s > 1 ? 1 : s < -1 ? -1 : s;
+          out[j] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+      }
+      var d = channels === 2 ?
+        enc.encodeBuffer(leftBlock.subarray(0, n), rightBlock.subarray(0, n)) :
+        enc.encodeBuffer(leftBlock.subarray(0, n));
+      if(d.length){ chunks.push(new Uint8Array(d)); totalBytes += d.length; }
+      if(++blocks % 16 === 0){
+        report(doneSecBefore + (i - fromFrame) / src.sampleRate);
+        if(Date.now() - lastYield > 50){ await yieldToUi(); lastYield = Date.now(); }
+      }
     }
-    return out;
   }
-  var left = toInt16(buffer.getChannelData(0));
-  var right = channels === 2 ? toInt16(buffer.getChannelData(1)) : null;
-  var chunks = [], BLOCK = 1152;
-  for(var i = 0; i < left.length; i += BLOCK){
-    var l = left.subarray(i, i + BLOCK);
-    var d = channels === 2 ? enc.encodeBuffer(l, right.subarray(i, i + BLOCK))
-                           : enc.encodeBuffer(l);
-    if(d.length) chunks.push(new Uint8Array(d));
-    if(i % (BLOCK * 400) === 0) await nextFrame();
+  if(buffer.sampleRate === rate){
+    await encodeFrames(buffer,
+      Math.floor(start * rate), Math.min(buffer.length, Math.ceil(end * rate)), 0);
+  } else {
+    var SLICE = 20; // seconds of source audio resampled at a time
+    for(var s0 = start; s0 < end; s0 += SLICE){
+      var s1 = Math.min(end, s0 + SLICE);
+      var rendered = await stageTimeout(
+        renderAudio(buffer, s0, s1, rate, channels, 1),
+        30000 + (s1 - s0) * 2000, "Preparing the audio (resampling to " +
+          (rate / 1000) + " kHz)");
+      await encodeFrames(rendered, 0, rendered.length, s0 - start);
+      rendered = null;
+      report(s1 - start);
+      await yieldToUi(); lastYield = Date.now();
+    }
   }
-  var end = enc.flush();
-  if(end.length) chunks.push(new Uint8Array(end));
+  var tail = enc.flush();
+  if(tail.length){ chunks.push(new Uint8Array(tail)); totalBytes += tail.length; }
+  report(totalSec);
+  var head = chunks.length && chunks[0].length >= 2 ? chunks[0] : null;
+  if(!totalBytes || !head || head[0] !== 0xFF || (head[1] & 0xE0) !== 0xE0)
+    throw new Error("The MP3 encoder produced no valid MP3 data (" +
+      totalBytes + " bytes) for this audio.");
   return new Blob(chunks, {type:"audio/mpeg"});
+}
+/* Chunked WAV encode with progress/yields — the fallback when MP3
+   encoding fails, and the Caption Studio WAV export. Unlike encodeWav
+   it never builds one giant synchronous buffer. */
+async function encodeWavAsync(buffer, opts){
+  opts = opts || {};
+  if(!buffer || !buffer.length)
+    throw new Error("No decoded audio to encode — the audio track is empty.");
+  var channels = Math.max(1, Math.min(2, opts.channels || buffer.numberOfChannels));
+  var rate = buffer.sampleRate;
+  var start = Math.max(0, opts.start || 0);
+  var end = Math.min(buffer.duration, opts.end == null ? buffer.duration : opts.end);
+  if(!(end > start)) throw new Error("Nothing to encode — the kept part is empty.");
+  var fromFrame = Math.floor(start * rate);
+  var toFrame = Math.min(buffer.length, Math.ceil(end * rate));
+  var frames = toFrame - fromFrame;
+  var header = new ArrayBuffer(44), dv = new DataView(header);
+  function writeStr(off, s){ for(var i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); }
+  writeStr(0, "RIFF"); dv.setUint32(4, 36 + frames * channels * 2, true); writeStr(8, "WAVE");
+  writeStr(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);
+  dv.setUint16(22, channels, true); dv.setUint32(24, rate, true);
+  dv.setUint32(28, rate * channels * 2, true); dv.setUint16(32, channels * 2, true);
+  dv.setUint16(34, 16, true); writeStr(36, "data");
+  dv.setUint32(40, frames * channels * 2, true);
+  var chans = [];
+  for(var c = 0; c < channels; c++)
+    chans.push(buffer.getChannelData(Math.min(c, buffer.numberOfChannels - 1)));
+  var parts = [header], CHUNK = rate; // one second at a time
+  var lastPct = -1, lastYield = Date.now();
+  for(var i = fromFrame; i < toFrame; i += CHUNK){
+    var n = Math.min(CHUNK, toFrame - i);
+    var buf = new ArrayBuffer(n * channels * 2), view = new DataView(buf), off = 0;
+    for(var j = 0; j < n; j++) for(var c2 = 0; c2 < channels; c2++){
+      var s = chans[c2][i + j];
+      s = s > 1 ? 1 : s < -1 ? -1 : s;
+      view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      off += 2;
+    }
+    parts.push(buf);
+    if(opts.onProgress){
+      var pct = Math.floor((i - fromFrame + n) / frames * 100);
+      if(pct !== lastPct){ lastPct = pct; opts.onProgress(pct / 100); }
+    }
+    if(Date.now() - lastYield > 50){ await yieldToUi(); lastYield = Date.now(); }
+  }
+  return new Blob(parts, {type:"audio/wav"});
+}
+/* Shared video -> audio extraction for Video tools and Caption Studio.
+   Every stage reports progress and can time out with a named error; if
+   MP3 encoding fails after the audio decoded, a WAV is produced instead
+   with the exact MP3 failure reason attached — never a silent hang. */
+async function extractAudioFromVideo(file, opts){
+  opts = opts || {};
+  var stage = function(text, frac){ if(opts.onStage) opts.onStage(text, frac); };
+  var buffer = opts.buffer || null;
+  if(!buffer){
+    stage("Reading video…", 0.01);
+    stage("Decoding audio…", 0.03);
+    buffer = await pvDecodeAudio(file, {
+      expectedDuration: opts.expectedDuration, preferWebCodecs:true,
+      onStage: function(t){ stage(t, 0.05); }
+    });
+  }
+  var start = Math.max(0, opts.start || 0);
+  var end = Math.min(buffer.duration, opts.end == null ? buffer.duration : opts.end);
+  if(!(end > start))
+    throw new Error("The kept part (" + start.toFixed(1) + "–" + end.toFixed(1) +
+      " s) is outside the audio track (" + buffer.duration.toFixed(1) + " s).");
+  var channels = Math.min(2, buffer.numberOfChannels);
+  var base = {buffer:buffer, channels:channels, duration:end - start,
+    via:buffer.__passoviaVia || null};
+  if(opts.kind === "wav"){
+    stage("Encoding WAV 0%", 0.1);
+    base.blob = await encodeWavAsync(buffer, {start:start, end:end, channels:channels,
+      onProgress:function(f){ stage("Encoding WAV " + Math.round(f * 100) + "%", 0.1 + 0.9 * f); }});
+    base.ext = "wav"; base.rate = buffer.sampleRate;
+    return base;
+  }
+  try{
+    stage("Loading MP3 encoder…", 0.08);
+    await loadLame();
+    stage("Encoding MP3 0%", 0.1);
+    base.blob = await encodeMp3(buffer, opts.kbps || 128,
+      {start:start, end:end, targetRate:44100, channels:channels,
+       onProgress:function(f){ stage("Encoding MP3 " + Math.round(f * 100) + "%", 0.1 + 0.9 * f); }});
+    base.ext = "mp3"; base.rate = 44100;
+    return base;
+  }catch(mp3Err){
+    stage("MP3 failed — making WAV instead…", 0.5);
+    try{
+      base.blob = await encodeWavAsync(buffer, {start:start, end:end, channels:channels,
+        onProgress:function(f){ stage("Encoding WAV " + Math.round(f * 100) + "%", 0.5 + 0.5 * f); }});
+    }catch(wavErr){
+      throw new Error("MP3 failed: " + (mp3Err.message || mp3Err) +
+        " The WAV fallback also failed: " + (wavErr.message || wavErr));
+    }
+    base.ext = "wav"; base.rate = buffer.sampleRate;
+    base.fallbackReason = mp3Err.message || String(mp3Err);
+    return base;
+  }
 }
 async function encodeOgg(buffer){
   // MediaRecorder opus-in-webm/ogg where supported; honest fallback error.
@@ -15271,8 +15520,12 @@ var vdLibsPromise = null;
 function vdLoadLibs(){
   if(window.MP4Box && window.Mp4Muxer) return Promise.resolve();
   if(!vdLibsPromise){
-    vdLibsPromise = loadScript("assets/mp4box.all.min.js")
-      .then(function(){ return loadScript("assets/mp4-muxer.min.js"); });
+    vdLibsPromise = stageTimeout(loadScript("assets/mp4box.all.min.js"), 20000,
+        "Loading the MP4 engine (assets/mp4box.all.min.js)")
+      .then(function(){
+        return stageTimeout(loadScript("assets/mp4-muxer.min.js"), 20000,
+          "Loading the MP4 engine (assets/mp4-muxer.min.js)");
+      });
     vdLibsPromise.catch(function(){ vdLibsPromise = null; });
   }
   return vdLibsPromise;
@@ -16387,24 +16640,74 @@ async function pvLoadVideo(file, player){
     throw new Error("That video appears to be empty or damaged.");
   return {url:url, duration:player.duration, w:player.videoWidth, h:player.videoHeight};
 }
-async function pvDecodeAudio(file){
-  var AC = window.AudioContext || window.webkitAudioContext;
-  if(AC){
+/* Decode a video's audio track. Two decoders, each with a timeout so a
+   container one of them chokes on can never hang the UI forever:
+   MP4/MOV try WebCodecs first (decodeAudioData is known to stall or
+   refuse some AAC tracks), everything else tries decodeAudioData first.
+   The loser is only a fallback; both failing reports both reasons. */
+async function pvDecodeAudio(file, opts){
+  opts = opts || {};
+  var expected = opts.expectedDuration > 0 ? opts.expectedDuration : 0;
+  var timeoutMs = Math.round(Math.min(120000,
+    Math.max(30000, 20000 + expected * 250)));
+  var isMp4 = /\.(mp4|m4v|mov|m4a)$/i.test(file.name || "") ||
+    /mp4|quicktime/.test(file.type || "");
+  var errors = [], bestPartial = null;
+  function checkBuffer(buffer, how){
+    if(!buffer || !buffer.length)
+      throw new Error(how + " decoded no audio samples.");
+    if(expected > 4 && buffer.duration < expected * 0.75){
+      if(buffer.duration >= expected * 0.5 &&
+         (!bestPartial || buffer.duration > bestPartial.duration))
+        bestPartial = buffer;
+      throw new Error(how + " decoded only " + buffer.duration.toFixed(1) +
+        " s of the " + expected.toFixed(1) + " s audio track.");
+    }
+    return buffer;
+  }
+  async function viaWebCodecs(){
+    return checkBuffer(await stageTimeout(pvDecodeAudioWebCodecs(file),
+      timeoutMs, "Decoding the audio track"), "The MP4 decoder");
+  }
+  async function viaDecodeAudioData(){
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) throw new Error("This browser has no WebAudio decoder (AudioContext is missing).");
     var ctx = new AC();
     try{
-      var buffer = await ctx.decodeAudioData(await file.arrayBuffer());
-      try{ await ctx.close(); }catch(e){}
-      return buffer;
-    }catch(e){
-      try{ await ctx.close(); }catch(e2){}
-      // fall through to the WebCodecs decoder below
+      if(ctx.state === "suspended" && ctx.resume)
+        await stageTimeout(ctx.resume().catch(function(){}), 2000,
+          "Starting the audio decoder").catch(function(){});
+      var buffer = await stageTimeout((async function(){
+        return ctx.decodeAudioData(await file.arrayBuffer());
+      })(), timeoutMs, "Decoding the audio track");
+      return checkBuffer(buffer, "The browser audio decoder");
+    }finally{
+      try{ ctx.close(); }catch(e){}
     }
   }
-  try{
-    return await pvDecodeAudioWebCodecs(file);
-  }catch(e){
-    throw new Error("This browser couldn’t decode the audio track of that video. MP4/MOV audio usually works in Chrome and Safari; WebM audio works in Chrome and Firefox.");
+  /* Extraction prefers WebCodecs for MP4/MOV (fast, and avoids the
+     decodeAudioData stall); caption timing keeps decodeAudioData first
+     because it trims AAC priming samples WebCodecs leaves in. */
+  var order = (opts.preferWebCodecs && isMp4 &&
+      typeof AudioDecoder !== "undefined") ?
+    [["webcodecs", viaWebCodecs], ["webaudio", viaDecodeAudioData]] :
+    [["webaudio", viaDecodeAudioData], ["webcodecs", viaWebCodecs]];
+  for(var i = 0; i < order.length; i++){
+    try{
+      var decoded = await order[i][1]();
+      try{ decoded.__passoviaVia = order[i][0]; }catch(e2){}
+      return decoded;
+    }
+    catch(e){
+      errors.push(e.message || String(e));
+      if(i === 0 && opts.onStage)
+        opts.onStage("Decoding audio (trying another decoder)…");
+    }
   }
+  if(bestPartial) return bestPartial;
+  throw new Error("This browser couldn’t decode the audio track of that video. " +
+    errors.map(function(m){ return /[.!?]$/.test(m) ? m : m + "."; }).join(" ") +
+    " MP4/MOV audio usually works in Chrome and Safari; WebM audio works in Chrome and Firefox. A shorter clip or an MP4 copy may work.");
 }
 /* Extract the AudioSpecificConfig (decoder description) from an
    esds box so WebCodecs AudioDecoder can decode AAC tracks that
@@ -16447,18 +16750,17 @@ function pvEsdsDescription(entry){
 }
 async function pvDecodeAudioWebCodecs(file){
   if(typeof AudioDecoder === "undefined")
-    throw new Error("no AudioDecoder");
-  await vdLoadLibs();
+    throw new Error("WebCodecs AudioDecoder is not available in this browser.");
+  await stageTimeout(vdLoadLibs(), 20000, "Loading the MP4 audio decoder");
   var arrayBuffer = await file.arrayBuffer();
   var mp4box = window.MP4Box.createFile();
-  var info = await new Promise(function(resolve, reject){
+  var info = await stageTimeout(new Promise(function(resolve, reject){
     mp4box.onReady = resolve;
-    mp4box.onError = function(e){ reject(new Error("mp4 parse " + e)); };
-    var buf = arrayBuffer.slice(0);
-    buf.fileStart = 0;
-    mp4box.appendBuffer(buf);
+    mp4box.onError = function(e){ reject(new Error("MP4 parse failed: " + e)); };
+    arrayBuffer.fileStart = 0;
+    mp4box.appendBuffer(arrayBuffer);
     mp4box.flush();
-  });
+  }), 30000, "Reading the MP4 structure");
   var track = info.audioTracks && info.audioTracks[0];
   if(!track) throw new Error("no audio track");
   var trak = mp4box.getTrackById(track.id);
@@ -16487,9 +16789,19 @@ async function pvDecodeAudioWebCodecs(file){
   mp4box.onSamples = function(id, user, list){ samples = samples.concat(list); };
   mp4box.setExtractionOptions(track.id, null, {nbSamples:400});
   mp4box.start();
-  await new Promise(function(r){ setTimeout(r, 0); });
+  /* Wait until every audio sample has been delivered (or delivery
+     stalls) instead of assuming one tick is enough — stopping early
+     silently truncated long tracks. */
+  var expectedSamples = track.nb_samples || 0;
+  var deadline = Date.now() + 30000, lastCount = -1, lastGrowth = Date.now();
+  while(Date.now() < deadline){
+    if(expectedSamples && samples.length >= expectedSamples) break;
+    if(samples.length !== lastCount){ lastCount = samples.length; lastGrowth = Date.now(); }
+    else if(samples.length && Date.now() - lastGrowth > 1000) break;
+    await new Promise(function(r){ setTimeout(r, 50); });
+  }
   mp4box.stop();
-  if(!samples.length) throw new Error("no audio samples");
+  if(!samples.length) throw new Error("The MP4 contains no readable audio samples.");
   var chunksData = [], totalFrames = 0, decodeError = null;
   var decoder = new AudioDecoder({
     output:function(frame){
@@ -16518,12 +16830,21 @@ async function pvDecodeAudioWebCodecs(file){
       duration:Math.round(samples[i].duration * 1e6 / timescale),
       data:samples[i].data
     }));
-    while(decoder.decodeQueueSize > 40)
+    samples[i] = null; // drop our reference; the decoder keeps what it needs
+    /* Never spin forever on a stalled/errored decoder queue. */
+    var stallDeadline = Date.now() + 15000;
+    while(decoder.decodeQueueSize > 40 && !decodeError){
+      if(Date.now() > stallDeadline){
+        decodeError = new Error("The MP4 audio decoder stalled.");
+        break;
+      }
       await new Promise(function(r){ setTimeout(r, 0); });
+    }
     if(decodeError) break;
   }
-  await decoder.flush().catch(function(e){ decodeError = decodeError || e; });
-  decoder.close();
+  await stageTimeout(decoder.flush(), 15000, "Finishing the audio decode")
+    .catch(function(e){ decodeError = decodeError || e; });
+  try{ decoder.close(); }catch(e){}
   if(decodeError && !totalFrames) throw decodeError;
   if(!totalFrames) throw new Error("audio decoded to nothing");
   var offline = new OfflineAudioContext(channels, totalFrames, sampleRate);
@@ -17620,23 +17941,43 @@ $("capCueLen").addEventListener("change", function(){
 ["capMaxWords","capChars"].forEach(function(id){
   $(id).addEventListener("input", function(){ $(id).dataset.touched = "1"; });
 });
-async function capGetAudio(){
+async function capGetAudio(onStage){
   if(cap.audioBuffer) return cap.audioBuffer;
-  cap.audioBuffer = await pvDecodeAudio(cap.file);
+  cap.audioBuffer = await pvDecodeAudio(cap.file,
+    {expectedDuration:cap.duration, onStage:onStage});
   return cap.audioBuffer;
 }
 async function capExtractAudio(kind, btn){
   if(!cap.file || cap.busy) return;
   cap.busy = true; busy(btn, true, "Extracting…");
   try{
-    var buffer = await capGetAudio();
-    var rendered = await renderAudio(buffer, 0, buffer.duration, 44100,
-      Math.min(2, buffer.numberOfChannels), 1);
-    var blob = kind === "mp3" ? await encodeMp3(rendered, 128) : encodeWav(rendered);
-    downloadBlob(blob, baseName(cap.file.name) + "-audio." + kind);
-    setStatus($("capStatus"), "info", "Audio downloaded (" + kind.toUpperCase() + ", " + fmtBytes(blob.size) + ")",
-      "Transcribe it wherever you like, then paste the text in Step 2. Nothing was uploaded by Passovia.");
+    var out = await extractAudioFromVideo(cap.file, {
+      kind:kind, kbps:128, buffer:cap.audioBuffer || null,
+      expectedDuration:cap.duration,
+      onStage:function(text, frac){
+        btn.textContent = text;
+        setProgress("capProgress", frac);
+        setStatus($("capStatus"), "info", text,
+          "Keep this tab in front — a long clip can take a minute on a phone.");
+      }
+    });
+    /* Reuse for caption timing unless WebCodecs decoded it — that path
+       can leave ~20 ms of AAC priming in front of the speech, so let
+       caption generation re-decode precisely instead. */
+    if(out.via !== "webcodecs") cap.audioBuffer = out.buffer;
+    setProgress("capProgress", null);
+    downloadBlob(out.blob, baseName(cap.file.name) + "-audio." + out.ext);
+    if(out.fallbackReason)
+      setStatus($("capStatus"), "warn",
+        "Saved as WAV instead of MP3 (" + fmtBytes(out.blob.size) + ")",
+        "MP3 encoding failed: " + out.fallbackReason +
+        " The WAV plays everywhere but is larger. Transcribe it wherever you like, then paste the text in Step 2.");
+    else
+      setStatus($("capStatus"), "info",
+        "Audio downloaded (" + out.ext.toUpperCase() + ", " + fmtBytes(out.blob.size) + ")",
+        "Transcribe it wherever you like, then paste the text in Step 2. Nothing was uploaded by Passovia.");
   }catch(e){
+    setProgress("capProgress", null);
     setStatus($("capStatus"), "error", "Couldn’t extract the audio", e.message);
   }
   cap.busy = false; busy(btn, false);
