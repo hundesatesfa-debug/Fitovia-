@@ -836,6 +836,87 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
 [dir="rtl"] .menu-btn{margin-left:0;margin-right:auto}
 [dir="rtl"] .theme-seg{margin-left:0}
 
+
+/* ===== Simple-first layer ===== */
+.hero-simple{max-width:780px;margin:0 auto;padding:42px 0 34px;text-align:center}
+.hero-simple h1{font-size:clamp(34px,5vw,50px);letter-spacing:-.03em}
+.hero-simple .lede{margin-top:10px;font-size:16.5px;color:var(--muted)}
+.uni-drop{margin-top:26px;border:2px dashed var(--line-strong);border-radius:16px;
+  background:var(--surface);padding:40px 20px 32px;cursor:pointer;transition:border-color .15s,background .15s}
+.uni-drop:hover,.uni-drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.uni-drop>svg{width:42px;height:42px;color:var(--accent)}
+.uni-big{font-size:25px;font-weight:700;letter-spacing:-.02em;margin-top:10px}
+.uni-sub{color:var(--muted);font-size:14.5px;margin-top:4px}
+.uni-actions-row{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.uni-choose{min-height:56px;padding:14px 36px;font-size:17px;border-radius:10px}
+.uni-sample{font-size:15px;min-height:48px;color:var(--accent)}
+.more-toggle{color:var(--accent)}
+#uniReset{color:var(--accent)}
+.uni-result{margin-top:26px;text-align:center}
+.uni-file{color:var(--muted);font-size:14px;word-break:break-all}
+.uni-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px;margin:16px 0 8px}
+.uni-actions button{min-height:58px;padding:12px 14px;font-size:16px;font-weight:600;
+  border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink)}
+.uni-actions button:hover{border-color:var(--accent)}
+.uni-actions button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.uni-actions button.primary:hover{background:var(--accent-hover)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.quick a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px}
+.quick a:hover{border-color:var(--accent);color:var(--accent)}
+.workspace{padding:26px 0 8px}
+.recent-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 20px 0}
+.recent-row .rlab{color:var(--muted);font-size:13px;font-weight:600}
+.recent-row button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface2);color:var(--ink);font-weight:600;font-size:14px}
+.recent-row button:hover{border-color:var(--accent)}
+.tabs .tab{min-height:52px;font-size:15px}
+.panel-head{margin-bottom:16px}
+.panel-head p{color:var(--muted);margin-top:4px}
+.panel .hint:not([role="status"]){display:none}
+.panel.show-more .hint:not([role="status"]){display:block}
+.panel .notice:not(#fcWarn){display:none}
+.panel.show-more .notice:not(#fcWarn){display:block}
+.panel .adv-field{display:none}
+.panel.show-more .adv-field{display:block}
+.more-toggle{margin:2px 0 18px;font-size:14.5px;min-height:44px}
+.panel button[id*="Sample"]{background:none;border:none;color:var(--accent);text-decoration:underline;
+  min-height:44px;padding:6px 8px;font-size:14.5px;font-weight:500}
+.drop{padding:28px 18px}
+.drop .big{font-size:18px}
+.btn.primary{min-height:54px;font-size:16px;padding:13px 26px}
+.result .badge{font-size:15px}
+.block.slim{padding:30px 0 6px}
+.slim-card{max-width:560px;margin:0 auto;text-align:center}
+.slim-card .telebirr{justify-content:center}
+.faq-all>summary{font-size:20px;font-weight:700;cursor:pointer;min-height:48px;
+  display:flex;align-items:center;letter-spacing:-.02em}
+.footer-slim{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:26px 0 34px}
+.footer-slim nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.footer-slim nav a,.footer-slim nav button{color:var(--muted);text-decoration:none;background:none;border:none;
+  font-size:14.5px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:6px 2px;cursor:pointer}
+.footer-slim nav a:hover,.footer-slim nav button:hover{color:var(--ink)}
+#stickyDl{position:fixed;left:50%;transform:translateX(-50%);z-index:80;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:14px;box-shadow:var(--shadow);padding:10px 12px 10px 18px;max-width:calc(100vw - 24px)}
+#stickyDl[hidden]{display:none}
+#stickyDl .sd-text{font-weight:700;font-size:15px;white-space:nowrap}
+#stickyDl .sd-size{color:var(--muted);font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#stickyDl a.btn.primary{min-height:52px;padding:12px 28px}
+#stickyDl .sd-close{background:none;border:none;color:var(--muted);font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+@media (max-width:640px){
+  .hero-simple{padding:30px 0 26px}
+  .uni-drop{padding:32px 14px 26px}
+  .uni-actions{grid-template-columns:1fr 1fr}
+  #stickyDl .sd-size{display:none}
+}
+
+
+.panel .toollede,.panel .comingsoon{display:none}
+.panel.show-more .toollede,.panel.show-more .comingsoon{display:block}
+.panel.show-more .adv-field.row{display:flex}
+body.no-tool .panel{display:none!important}
 </style>
 <link rel="manifest" href="/manifest.webmanifest" />
 </head>
@@ -849,10 +930,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         Passovia
       </a>
       <nav class="nav-links" aria-label="Main">
-        <a href="#directory">Tools</a>
-        <a href="#tools" data-goto="pack">Application Pack</a>
-        <a href="#tools" data-goto="pdf">PDF tools</a>
-        <a href="#privacy">Privacy</a>
+        <a href="#tools">Tools</a>
+        <a href="#support">Support</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
@@ -879,66 +958,41 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           </button>
         </div>
-        <a class="nav-cta" href="#tools" data-goto="pack">Start a pack</a>
         <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </div>
-</header>
+</header><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0"><button class="btn" type="button" id="shareBtn">Share</button><button class="btn" type="button" id="offlineBtn">Save offline</button><span id="shareStatus" role="status"></span><span id="offlineStatus" role="status"></span></div>
 
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <h1>Make any file <span class="pass">pass the upload limit.</span></h1>
-        <p class="lede">Photo, signature and documents — resized, compressed and checked against the exact rules your visa, university, government, exam or job portal gave you. Everything runs in your browser; your files are never uploaded.</p>
-        <div class="hero-cta">
-          <a class="btn primary" href="#tools" data-goto="pack">Start with Application Pack</a>
-          <a class="btn" href="#directory">Browse tools</a>
-          <button class="btn" type="button" id="shareBtn">Share / copy link</button>
-          <button class="btn" type="button" id="offlineBtn">Save for offline</button>
-          <span id="shareStatus" role="status"></span><span id="offlineStatus" role="status"></span>
+    <div class="hero-simple">
+      <h1>Drop a file. <span class="pass">Done.</span></h1>
+      <p class="lede">Free. No sign-up. Files stay on your device.</p>
+      <div class="uni-drop" id="uniDrop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <p class="uni-big" id="uniBig">Drop any file</p>
+        <p class="uni-sub" id="uniSub">Photo · PDF · Video · Audio · Document</p>
+        <div class="uni-actions-row">
+          <button class="btn primary uni-choose" type="button" id="uniChoose">Choose file</button>
+          <button class="linkbtn uni-sample" type="button" id="uniSample">Try sample</button>
         </div>
-        <ul class="trust">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Files never leave your device</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No sign-up</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No watermark</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free, unlimited</li>
-        </ul>
+        <input class="sr-only" type="file" id="uniFile" multiple aria-label="Choose any file" />
       </div>
-      <div class="app-panel" aria-label="Example Application Pack checklist">
-        <div class="app-panel-head">
-          <div>
-            <div class="t">Application Pack</div>
-            <div class="sub">Checked against your portal rules</div>
-          </div>
-          <span class="badge">Example</span>
-        </div>
-        <div class="app-row">
-          <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M6.5 20c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg></span>
-          <div class="meta"><div class="name">photo.jpg</div><div class="facts">413 × 531 px · 35 × 45 mm</div></div>
-          <div class="size"><div class="v">44 KB</div><div class="lim">limit 50 KB</div></div>
-          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-        </div>
-        <div class="app-row">
-          <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-7 5-10 6-10 1.4 0-.6 8 1 8 1.2 0 2.4-5 4-5 1.4 0 1 4 3 4h4"/><path d="M3 21h18"/></svg></span>
-          <div class="meta"><div class="name">signature.jpg</div><div class="facts">300 × 100 px · clean white</div></div>
-          <div class="size"><div class="v">10 KB</div><div class="lim">range 10–20 KB</div></div>
-          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-        </div>
-        <div class="app-row">
-          <span class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg></span>
-          <div class="meta"><div class="name">documents.pdf</div><div class="facts">3 pages · merged in order</div></div>
-          <div class="size"><div class="v">449 KB</div><div class="lim">limit 1 MB</div></div>
-          <span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
-        </div>
-        <div class="app-panel-foot">
-          <span class="all">All rules met</span>
-          <span class="total">application-pack.zip · 503 KB</span>
-          <a class="btn primary" href="#tools" data-goto="pack">Build yours</a>
-        </div>
+      <div class="uni-result" id="uniResult" hidden>
+        <p class="uni-file mono" id="uniFileName"></p>
+        <div class="uni-actions" id="uniActions"></div>
+        <button class="linkbtn" type="button" id="uniReset">Other file</button>
+      </div>
+      <div class="quick" id="quickRow" aria-label="Common jobs">
+        <a href="?tool=compress&amp;kb=50">Photo 50 KB</a>
+        <a href="?tool=passport&amp;size=35x45&amp;kb=50">Passport</a>
+        <a href="?tool=signature&amp;w=300&amp;h=100&amp;kb=20&amp;min=10">Signature</a>
+        <a href="?tool=pdf&amp;sub=merge">Merge PDF</a>
+        <a href="?tool=video&amp;mb=16">Video 16 MB</a>
+        <a href="?tool=video&amp;sub=captions">Captions</a>
       </div>
     </div>
   </div>
@@ -951,85 +1005,85 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       <label class="sr-only" for="toolSearch">Search tools</label>
       <span class="searchbox">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input type="search" id="toolSearch" placeholder="Search tools… (e.g. pdf, qr, heic, redact)" autocomplete="off" />
+        <input type="search" id="toolSearch" placeholder="Search tools" autocomplete="off" />
       </span>
       <span class="hint" id="toolSearchHint" role="status" aria-live="polite"></span>
     </div>
+    <div class="recent-row" id="recentRow" hidden></div>
     <div class="tabs" role="tablist" aria-label="Passovia tools">
-      <button class="tab" role="tab" id="tab-compress" aria-controls="panel-compress" aria-selected="true" data-tool="compress" data-keywords="kb size shrink photo image exact minimum maximum range">
+      <button class="tab" role="tab" id="tab-compress" aria-controls="panel-compress" aria-selected="true" data-tool="compress" data-keywords="kb size shrink photo image exact minimum maximum range smaller shrink too big photo kb whatsapp reduce size">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="m9 9 3 3 3-3M9 15l3-3 3 3"/></svg>
-        Exact-size compress</button>
-      <button class="tab" role="tab" id="tab-pack" aria-controls="panel-pack" aria-selected="false" tabindex="-1" data-tool="pack" data-keywords="application pack photo signature documents zip checklist portal rules">
+        Compress</button>
+      <button class="tab" role="tab" id="tab-pack" aria-controls="panel-pack" aria-selected="false" tabindex="-1" data-tool="pack" data-keywords="application pack photo signature documents zip checklist portal rules application photo signature documents zip all">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M3 8l9-5 9 5-9 5z"/><path d="m9 15 2 2 4-4"/></svg>
-        Application Pack</button>
-      <button class="tab" role="tab" id="tab-passport" aria-controls="panel-passport" aria-selected="false" tabindex="-1" data-tool="passport" data-keywords="visa id photo background print sheet 35x45">
+        Application pack</button>
+      <button class="tab" role="tab" id="tab-passport" aria-controls="panel-passport" aria-selected="false" tabindex="-1" data-tool="passport" data-keywords="visa id photo background print sheet 35x45 id visa photo size background">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M6.5 20c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg>
-        Passport photo</button>
-      <button class="tab" role="tab" id="tab-signature" aria-controls="panel-signature" aria-selected="false" tabindex="-1" data-tool="signature" data-keywords="sign ink 300x100">
+        Passport</button>
+      <button class="tab" role="tab" id="tab-signature" aria-controls="panel-signature" aria-selected="false" tabindex="-1" data-tool="signature" data-keywords="sign ink 300x100 sign ink autograph">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-7 5-10 6-10 1.4 0-.6 8 1 8 1.2 0 2.4-5 4-5 1.4 0 1 4 3 4h4"/><path d="M3 21h18"/></svg>
         Signature</button>
-      <button class="tab" role="tab" id="tab-batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1" data-tool="batch" data-keywords="batch many photos heic compress convert zip bulk">
+      <button class="tab" role="tab" id="tab-batch" aria-controls="panel-batch" aria-selected="false" tabindex="-1" data-tool="batch" data-keywords="batch many photos heic compress convert zip bulk many photos all at once bulk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 3v18M16 3v18"/></svg>
-        Batch images</button>
-      <button class="tab" role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false" tabindex="-1" data-tool="convert" data-keywords="jpg png webp image format">
+        Batch</button>
+      <button class="tab" role="tab" id="tab-convert" aria-controls="panel-convert" aria-selected="false" tabindex="-1" data-tool="convert" data-keywords="jpg png webp image format jpg png webp heic change format">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
         Convert image</button>
-      <button class="tab" role="tab" id="tab-fileconv" aria-controls="panel-fileconv" aria-selected="false" tabindex="-1" data-tool="fileconv" data-keywords="pdf docx word excel csv json epub pptx powerpoint svg xml yaml srt subtitles heic favicon ico">
+      <button class="tab" role="tab" id="tab-fileconv" aria-controls="panel-fileconv" aria-selected="false" tabindex="-1" data-tool="fileconv" data-keywords="pdf docx word excel csv json epub pptx powerpoint svg xml yaml srt subtitles heic favicon ico word docx excel csv change format convert">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 15.5h7M13 13l2.5 2.5L13 18"/></svg>
         Convert file</button>
-      <button class="tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1" data-tool="pdf" data-keywords="merge sign reduce pages extract metadata password protect unlock stamp page numbers watermark compare form filler excel powerpoint">
+      <button class="tab" role="tab" id="tab-pdf" aria-controls="panel-pdf" aria-selected="false" tabindex="-1" data-tool="pdf" data-keywords="merge sign reduce pages extract metadata password protect unlock stamp page numbers watermark compare form filler excel powerpoint merge combine join split pages shrink smaller sign password">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
-        PDF tools</button>
-      <button class="tab" role="tab" id="tab-privacy" aria-controls="panel-privacy" aria-selected="false" tabindex="-1" data-tool="privacy" data-keywords="metadata exif gps location remove strip dpi redact blur pixelate black box hide">
+        PDF</button>
+      <button class="tab" role="tab" id="tab-privacy" aria-controls="panel-privacy" aria-selected="false" tabindex="-1" data-tool="privacy" data-keywords="metadata exif gps location remove strip dpi redact blur pixelate black box hide remove location gps metadata hide blur redact">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        Privacy tools</button>
-      <button class="tab" role="tab" id="tab-more" aria-controls="panel-more" aria-selected="false" tabindex="-1" data-tool="more" data-keywords="qr code wifi zip extract audio trim wav mp3 merge voice speed">
+        Privacy</button>
+      <button class="tab" role="tab" id="tab-more" aria-controls="panel-more" aria-selected="false" tabindex="-1" data-tool="more" data-keywords="qr code wifi zip extract audio trim wav mp3 merge voice speed qr zip audio mp3 trim">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
-        More tools</button>
-      <button class="tab" role="tab" id="tab-ocr" aria-controls="panel-ocr" aria-selected="false" tabindex="-1" data-tool="ocr" data-keywords="ocr scan text recognise recognize extract words searchable certificate letter">
+        More</button>
+      <button class="tab" role="tab" id="tab-ocr" aria-controls="panel-ocr" aria-selected="false" tabindex="-1" data-tool="ocr" data-keywords="ocr scan text recognise recognize extract words searchable certificate letter scan text read words image to text">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 9h8M8 13h5"/></svg>
-        OCR text</button>
-      <button class="tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1" data-tool="video" data-keywords="video shrink compress trim mp4 webm whatsapp gif frame audio extract clip background chroma green screen captions subtitles transcript caption studio">
+        OCR</button>
+      <button class="tab" role="tab" id="tab-video" aria-controls="panel-video" aria-selected="false" tabindex="-1" data-tool="video" data-keywords="video shrink compress trim mp4 webm whatsapp gif frame audio extract clip background chroma green screen captions subtitles transcript caption studio shrink smaller whatsapp captions subtitles background gif mp4">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
-        Video tools</button>
-      <button class="tab" role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="false" tabindex="-1" data-tool="editor" data-keywords="edit crop rotate flip resize brightness contrast collage grid watermark scan straighten perspective document">
+        Video</button>
+      <button class="tab" role="tab" id="tab-editor" aria-controls="panel-editor" aria-selected="false" tabindex="-1" data-tool="editor" data-keywords="edit crop rotate flip resize brightness contrast collage grid watermark scan straighten perspective document crop rotate collage background remove restore">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M2 6h14a2 2 0 0 1 2 2v14" transform="rotate(180 12 12)"/></svg>
-        Image editor</button>
-      <button class="tab" role="tab" id="tab-presets" aria-controls="panel-presets" aria-selected="false" tabindex="-1" data-tool="presets" data-keywords="preset portal rules country id size exam visa university library">
+        Edit photo</button>
+      <button class="tab" role="tab" id="tab-presets" aria-controls="panel-presets" aria-selected="false" tabindex="-1" data-tool="presets" data-keywords="preset portal rules country id size exam visa university library sizes rules limits country exam">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg>
-        Presets &amp; sizes</button>
-      <button class="tab" role="tab" id="tab-resume" aria-controls="panel-resume" aria-selected="false" tabindex="-1" data-tool="resume" data-keywords="resume cv builder job application template pdf docx">
+        Sizes</button>
+      <button class="tab" role="tab" id="tab-resume" aria-controls="panel-resume" aria-selected="false" tabindex="-1" data-tool="resume" data-keywords="resume cv builder job application template pdf docx cv job cover letter">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg>
-        CV builder</button>
-      <button class="tab" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1" data-tool="text" data-keywords="json base64 hash sha password generator word count case csv clean dedupe url encode">
+        CV</button>
+      <button class="tab" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" tabindex="-1" data-tool="text" data-keywords="json base64 hash sha password generator word count case csv clean dedupe url encode json password word count hash">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg>
-        Text &amp; data</button>
-      <button class="tab" role="tab" id="tab-checker" aria-controls="panel-checker" aria-selected="false" tabindex="-1" data-tool="checker" data-keywords="check file inspect will it pass rules size dimensions metadata verify">
+        Text</button>
+      <button class="tab" role="tab" id="tab-checker" aria-controls="panel-checker" aria-selected="false" tabindex="-1" data-tool="checker" data-keywords="check file inspect will it pass rules size dimensions metadata verify check pass limit will it work">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11l2 2 3.5-3.5"/></svg>
-        File checker</button>
-      <button class="tab" role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="false" tabindex="-1" data-tool="studio" data-keywords="logo maker meme social media resize instagram youtube thumbnail favicon icon design">
+        Checker</button>
+      <button class="tab" role="tab" id="tab-studio" aria-controls="panel-studio" aria-selected="false" tabindex="-1" data-tool="studio" data-keywords="logo maker meme social media resize instagram youtube thumbnail favicon icon design logo meme instagram favicon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
-        Design studio</button>
-      <button class="tab" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1" data-tool="business" data-keywords="certificate bulk invoice receipt business card flyer poster qr menu price list">
+        Design</button>
+      <button class="tab" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1" data-tool="business" data-keywords="certificate bulk invoice receipt business card flyer poster qr menu price list invoice certificate card flyer menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
-        Business maker</button>
+        Business</button>
     </div>
 
     <!-- ============ COMPRESS ============ -->
     <section class="panel" id="panel-compress" role="tabpanel" aria-labelledby="tab-compress">
       <div class="panel-head">
-        <h2>Compress an image to an exact size</h2>
-        <p>Pick the limit the portal gave you. Passovia adjusts quality — and dimensions only if it has to — to land at or just under your target, keeping as much quality as possible.</p>
+        <h2>Compress photo</h2>
+        <p>Pick a size. Done.</p>
       </div>
       <div class="grid">
         <div>
           <div class="drop" id="cDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
-            <p class="big">Drop your image here</p>
-            <p class="small">JPG, PNG, WebP, GIF or BMP · or paste with Ctrl+V · processed on this device</p>
+            <p class="big">Drop file</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="cFile">Browse files</button>
-              <button class="btn" type="button" id="cSample">Try a sample photo</button>
+              <button class="btn" type="button" data-browse="cFile">Choose file</button>
+              <button class="btn" type="button" id="cSample">Try sample</button>
             </div>
           </div>
           <div class="preview" id="cPreview" hidden>
@@ -1074,7 +1128,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <span>KB min</span>
               </div>
           </div>
-          <button class="btn primary" type="button" id="cGo" disabled>Fit my file</button>
+          <button class="btn primary" type="button" id="cGo" disabled>Compress</button>
           <div class="status" id="cStatus" role="status" aria-live="polite"></div>
           <div class="result" id="cResult">
             <h3>Your fitted file <span class="badge" id="cBadge"></span></h3>
@@ -1094,8 +1148,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ PASSPORT ============ -->
     <section class="panel" id="panel-passport" role="tabpanel" aria-labelledby="tab-passport" hidden>
       <div class="panel-head">
-        <h2>Passport &amp; visa photo resizer</h2>
-        <p>Crop your photo to a common ID size, set a file-size limit if the portal has one, and download. Drag the photo to reposition it; use the zoom slider to frame your head and shoulders.</p>
+        <h2>Passport photo</h2>
+        <p>Frame your face. Download.</p>
       </div>
       <div class="notice"><strong>Check your destination’s current rules</strong>
         Sizes below are widely used, but every country and portal sets its own photo rules — background colour, head size, glasses, recency. Passovia sizes and crops; it can’t guarantee official compliance.</div>
@@ -1109,10 +1163,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             </div>
             <div class="crop-empty" id="pEmpty">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M6.5 20c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg>
-              <span><strong>Drop a photo here</strong><br/>or browse below — it stays on your device</span>
+              <span><strong>Drop photo</strong></span>
             </div>
           </div>
-          <p class="hintline" id="pHint">Drag to reposition · scroll or slide to zoom</p>
+          <p class="hintline" id="pHint">Drag to move · slide to zoom</p>
           <div class="crop-tools">
             <div class="zoom">
               <label for="pZoom">Zoom</label>
@@ -1124,8 +1178,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <button class="iconbtn" type="button" id="pGuideToggle" aria-pressed="false">Face guide</button>
           </div>
           <div class="drop-actions" style="justify-content:flex-start">
-            <button class="btn" type="button" data-browse="pFile">Browse photo</button>
-            <button class="btn" type="button" id="pSample">Try a sample photo</button>
+            <button class="btn" type="button" data-browse="pFile">Choose photo</button>
+            <button class="btn" type="button" id="pSample">Try sample</button>
             <button class="linkbtn" type="button" id="pRemove" hidden>Remove</button>
           </div>
           <input class="sr-only" type="file" id="pFile" accept="image/*" aria-label="Choose a passport photo" />
@@ -1196,7 +1250,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             </div>
             <p class="hint">Adds a white strip below the photo, so the final image is taller than the size above.</p>
           </div>
-          <button class="btn primary" type="button" id="pGo" disabled>Make my ID photo</button>
+          <button class="btn primary" type="button" id="pGo" disabled>Make photo</button>
           <div class="toolbar">
             <button class="btn small" type="button" id="pSheet4x6">4 × 6 in photo sheet</button>
             <button class="btn small" type="button" id="pSheetA4">A4 photo sheet</button>
@@ -1221,8 +1275,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ SIGNATURE ============ -->
     <section class="panel" id="panel-signature" role="tabpanel" aria-labelledby="tab-signature" hidden>
       <div class="panel-head">
-        <h2>Signature resizer</h2>
-        <p>Photograph or scan your signature on plain paper, then crop it to the pixel size and file limit the form demands. Passovia can clean the paper background to white — or make it transparent.</p>
+        <h2>Signature</h2>
+        <p>Frame it. Download.</p>
       </div>
       <div class="grid">
         <div>
@@ -1230,10 +1284,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <img id="sImg" alt="Your signature inside the crop frame" hidden />
             <div class="crop-empty" id="sEmpty">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-7 5-10 6-10 1.4 0-.6 8 1 8 1.2 0 2.4-5 4-5 1.4 0 1 4 3 4h4"/><path d="M3 21h18"/></svg>
-              <span><strong>Drop a signature image here</strong><br/>dark ink on plain white paper works best</span>
+              <span><strong>Drop signature</strong></span>
             </div>
           </div>
-          <p class="hintline">Drag to reposition · zoom out to fit the whole signature with padding</p>
+          <p class="hintline">Drag to move · slide to zoom</p>
           <div class="crop-tools">
             <div class="zoom">
               <label for="sZoom">Zoom</label>
@@ -1244,8 +1298,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <button class="iconbtn" type="button" id="sCenter" disabled>Center</button>
           </div>
           <div class="drop-actions" style="justify-content:flex-start">
-            <button class="btn" type="button" data-browse="sFile">Browse signature</button>
-            <button class="btn" type="button" id="sSample">Try a sample signature</button>
+            <button class="btn" type="button" data-browse="sFile">Choose signature</button>
+            <button class="btn" type="button" id="sSample">Try sample</button>
             <button class="linkbtn" type="button" id="sRemove" hidden>Remove</button>
           </div>
           <input class="sr-only" type="file" id="sFile" accept="image/*" aria-label="Choose a signature image" />
@@ -1299,7 +1353,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <label for="sMin" style="font-weight:700;font-size:14.5px;display:block;margin-bottom:8px">Min file size <span style="color:var(--muted);font-weight:500">(optional — many portals require at least 10 KB)</span></label>
             <div class="unit-input"><input type="number" id="sMin" min="1" max="10240" placeholder="No minimum" inputmode="numeric" /><span>KB</span></div>
           </div>
-          <button class="btn primary" type="button" id="sGo" disabled>Make my signature</button>
+          <button class="btn primary" type="button" id="sGo" disabled>Make signature</button>
           <div class="status" id="sStatus" role="status" aria-live="polite"></div>
           <div class="result" id="sResult">
             <h3>Your signature <span class="badge" id="sBadge"></span></h3>
@@ -1319,18 +1373,17 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ CONVERT ============ -->
     <section class="panel" id="panel-convert" role="tabpanel" aria-labelledby="tab-convert" hidden>
       <div class="panel-head">
-        <h2>Convert JPG, PNG &amp; WebP</h2>
-        <p>Portal only accepts JPG but your file is PNG? Convert it here, with a quality slider for JPG and WebP and an optional maximum width.</p>
+        <h2>Convert image</h2>
+        <p>Pick a format.</p>
       </div>
       <div class="grid">
         <div>
           <div class="drop" id="vDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>
-            <p class="big">Drop your image here</p>
-            <p class="small">JPG, PNG, WebP, GIF or BMP · processed on this device</p>
+            <p class="big">Drop file</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="vFile">Browse files</button>
-              <button class="btn" type="button" id="vSample">Try a sample photo</button>
+              <button class="btn" type="button" data-browse="vFile">Choose file</button>
+              <button class="btn" type="button" id="vSample">Try sample</button>
             </div>
           </div>
           <div class="preview" id="vPreview" hidden>
@@ -1364,7 +1417,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <div class="unit-input"><input type="number" id="vWidth" min="16" max="8000" placeholder="Keep original width" inputmode="numeric" /><span>px</span></div>
               </div>
           </div>
-          <button class="btn primary" type="button" id="vGo" disabled>Convert image</button>
+          <button class="btn primary" type="button" id="vGo" disabled>Convert</button>
           <div class="status" id="vStatus" role="status" aria-live="polite"></div>
           <div class="result" id="vResult">
             <h3>Converted image <span class="badge" id="vBadge"></span></h3>
@@ -1384,8 +1437,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ CONVERT FILE ============ -->
     <section class="panel" id="panel-fileconv" role="tabpanel" aria-labelledby="tab-fileconv" hidden>
       <div class="panel-head">
-        <h2>Convert a file, no sign-up wall</h2>
-        <p>PDF to Word, Word to PDF, PDF pages to images, Excel to CSV, CSV to Excel, EPUB to text and more — converted entirely in your browser. Drop a file and Passovia shows only the outputs that make sense for it. Add several files to convert them in a batch and download one ZIP.</p>
+        <h2>Convert file</h2>
+        <p>Drop a file. Pick output.</p>
       </div>
       <div class="routes" role="group" aria-label="Popular conversions" id="fcRoutes">
         <button class="route" type="button" data-route="pdf-docx" aria-pressed="false">PDF → Word</button>
@@ -1410,10 +1463,9 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div class="drop" id="fcDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9.5 15.5 12 13l2.5 2.5"/></svg>
             <p class="big" id="fcDropTitle">Drop your file here</p>
-            <p class="small">PDF, DOCX, XLSX, PPTX, CSV, JSON, XML, YAML, TXT, Markdown, HTML, EPUB, SVG, subtitles, HEIC or image · processed on this device</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="fcFile">Browse files</button>
-              <button class="btn" type="button" id="fcSample" hidden>Try a sample</button>
+              <button class="btn" type="button" data-browse="fcFile">Choose file</button>
+              <button class="btn" type="button" id="fcSample" hidden>Try sample</button>
             </div>
           </div>
           <input class="sr-only" type="file" id="fcFile" multiple
@@ -1473,8 +1525,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ PDF TOOLS ============ -->
     <section class="panel" id="panel-pdf" role="tabpanel" aria-labelledby="tab-pdf" hidden>
       <div class="panel-head">
-        <h2>PDF tools, without the sign-up wall</h2>
-        <p>Merge documents into one file, turn scans into a PDF, pull out or rearrange pages, sign without printing, or shrink a PDF to the exact limit a portal gave you. Everything happens in your browser — your PDFs are never uploaded.</p>
+        <h2>PDF</h2>
+        <p>Pick a job.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="PDF tools">
         <button class="subtab" role="tab" id="subtab-merge" aria-controls="sub-merge" aria-selected="true" data-sub="merge">
@@ -1513,17 +1565,16 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
       <!-- ============ MERGE ============ -->
       <div class="subpanel" id="sub-merge" role="tabpanel" aria-labelledby="subtab-merge">
-        <h3 class="tooltitle">Merge PDFs &amp; images into one PDF</h3>
+        <h3 class="tooltitle">Merge PDF</h3>
         <p class="toollede">One upload slot, five documents? Add PDFs and photos of certificates, put them in order, and download a single PDF. Original PDF pages are copied as-is, so their text stays selectable.</p>
         <div class="grid">
           <div>
             <div class="drop" id="mgDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M12 11v7M8.5 14.5 12 11l3.5 3.5"/></svg>
-              <p class="big">Drop PDFs &amp; images here</p>
-              <p class="small">PDF, JPG, PNG or WebP · add as many as you need · processed on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="mgFile">Browse files</button>
-                <button class="btn" type="button" id="mgSample">Try sample files</button>
+                <button class="btn" type="button" data-browse="mgFile">Choose file</button>
+                <button class="btn" type="button" id="mgSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="mgFile" accept="application/pdf,.pdf,image/*" multiple aria-label="Choose PDFs and images to merge" />
@@ -1536,7 +1587,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <span class="flabel">How merging works here</span>
               <p class="hint" style="margin-top:0">Use ↑ and ↓ to reorder, ✕ to remove. Images become full A4 pages with a small margin. Password-protected PDFs can’t be merged until they’re unlocked in PDF tools → Password. Form fields and annotations in source PDFs may not carry over — the page content does.</p>
             </div>
-            <button class="btn primary" type="button" id="mgGo" disabled>Merge into one PDF</button>
+            <button class="btn primary" type="button" id="mgGo" disabled>Merge</button>
             <div class="status" id="mgStatus" role="status" aria-live="polite"></div>
             <div class="result" id="mgResult">
               <h3>Your merged PDF <span class="badge" id="mgBadge"></span></h3>
@@ -1553,17 +1604,16 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
       <!-- ============ IMAGES TO PDF ============ -->
       <div class="subpanel" id="sub-images" role="tabpanel" aria-labelledby="subtab-images" hidden>
-        <h3 class="tooltitle">Images to PDF — document scan cleaner</h3>
+        <h3 class="tooltitle">Images to PDF</h3>
         <p class="toollede">Photographed your certificates, ID or receipts? Turn the photos into one tidy PDF: reorder, rotate, clean up grey paper and shadows with contrast, and choose the page size and margins.</p>
         <div class="grid">
           <div>
             <div class="drop" id="imDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
-              <p class="big">Drop document photos here</p>
-              <p class="small">JPG, PNG or WebP · one image per page · processed on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="imFile">Browse images</button>
-                <button class="btn" type="button" id="imSample">Try sample scans</button>
+                <button class="btn" type="button" data-browse="imFile">Choose photos</button>
+                <button class="btn" type="button" id="imSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="imFile" accept="image/*" multiple aria-label="Choose images to turn into a PDF" />
@@ -1610,7 +1660,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               </div>
               <p class="hint">“Fit whole” never crops. “Fill page” crops edges to cover the page.</p>
             </div>
-            <button class="btn primary" type="button" id="imGo" disabled>Make my PDF</button>
+            <button class="btn primary" type="button" id="imGo" disabled>Make PDF</button>
             <div class="status" id="imStatus" role="status" aria-live="polite"></div>
             <div class="result" id="imResult">
               <h3>Your PDF <span class="badge" id="imBadge"></span></h3>
@@ -1627,15 +1677,14 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
       <!-- ============ PAGE TOOLS ============ -->
       <div class="subpanel" id="sub-pages" role="tabpanel" aria-labelledby="subtab-pages" hidden>
-        <h3 class="tooltitle">PDF page tools</h3>
+        <h3 class="tooltitle">PDF pages</h3>
         <p class="toollede">Need only page 1 of a passport scan, transcript or bank statement? Select pages to extract them, delete the ones you don’t need, rotate sideways scans, or reorder — then download. Original pages are copied intact, so text stays selectable.</p>
         <div class="drop" id="pgDrop">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
-          <p class="big">Drop your PDF here</p>
-          <p class="small">Processed on this device · password-protected PDFs can’t be opened</p>
+          <p class="big">Drop file</p>
           <div class="drop-actions">
-            <button class="btn" type="button" data-browse="pgFile">Browse files</button>
-            <button class="btn" type="button" id="pgSample">Try a sample PDF</button>
+            <button class="btn" type="button" data-browse="pgFile">Choose file</button>
+            <button class="btn" type="button" id="pgSample">Try sample</button>
           </div>
         </div>
         <input class="sr-only" type="file" id="pgFile" accept="application/pdf,.pdf" aria-label="Choose a PDF for page tools" />
@@ -1654,7 +1703,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div class="thumbgrid" id="pgGrid" aria-label="PDF pages"></div>
           <div class="toolbar" style="margin-top:20px">
             <button class="btn" type="button" id="pgExtract" disabled>Extract selected pages</button>
-            <button class="btn primary" type="button" id="pgGo" style="width:auto;flex:1 1 220px">Download PDF as arranged</button>
+            <button class="btn primary" type="button" id="pgGo" style="width:auto;flex:1 1 220px">Download PDF</button>
           </div>
         </div>
         <div class="status" id="pgStatus" role="status" aria-live="polite"></div>
@@ -1671,7 +1720,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
       <!-- ============ SIGN PDF ============ -->
       <div class="subpanel" id="sub-sign" role="tabpanel" aria-labelledby="subtab-sign" hidden>
-        <h3 class="tooltitle">Sign a PDF without printing</h3>
+        <h3 class="tooltitle">Sign PDF</h3>
         <p class="toollede">Draw your signature, type your name, or upload a photo of it — then drag it onto the page, size it, and download. For declarations, consent forms and agreements that just need your mark.</p>
         <div class="notice"><strong>A visual signature, not a certified digital signature</strong>
           Passovia places a picture of your signature on the page, like signing a printout and scanning it. It does not add cryptographic signing, identity verification or a tamper-proof seal. If an organisation requires a certified digital signature, use the method they specify.</div>
@@ -1679,11 +1728,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="drop" id="sgDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 17c1.5-3.5 2.5-5 3-5 .7 0-.3 4 .5 4 .6 0 1.2-2.5 2-2.5.7 0 .5 2 1.5 2h1"/></svg>
-              <p class="big">Drop the PDF to sign</p>
-              <p class="small">Processed on this device · password-protected PDFs can’t be opened</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="sgFile">Browse files</button>
-                <button class="btn" type="button" id="sgSample">Try a sample PDF</button>
+                <button class="btn" type="button" data-browse="sgFile">Choose file</button>
+                <button class="btn" type="button" id="sgSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="sgFile" accept="application/pdf,.pdf" aria-label="Choose a PDF to sign" />
@@ -1705,7 +1753,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                   <div class="sigcaption" id="sgCaption"></div>
                 </div>
               </div>
-              <p class="hintline">Drag the signature into place · arrow keys move it · + / − resize</p>
+              <p class="hintline">Drag to place · + / − resize</p>
               <div class="field" style="margin-top:10px">
                 <label for="sgSize">Signature width <span class="mono" id="sgSizeVal">32%</span></label>
                 <input type="range" id="sgSize" min="10" max="70" value="32" />
@@ -1745,7 +1793,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <div class="sigsrc" id="sgSrcUpload" hidden>
               <div class="toolbar" style="margin-top:0">
                 <button class="btn small" type="button" data-browse="sgSigFile">Browse signature image</button>
-                <button class="btn small" type="button" id="sgSigSample">Try a sample signature</button>
+                <button class="btn small" type="button" id="sgSigSample">Try sample</button>
               </div>
               <input class="sr-only" type="file" id="sgSigFile" accept="image/*" aria-label="Choose a signature image" />
               <p class="hint" style="color:var(--muted);font-size:13.5px">Dark ink on plain white paper works best — Passovia removes the paper background so only the ink lands on the page.</p>
@@ -1765,7 +1813,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <button class="btn small" type="button" id="sgToday">Use today’s date</button>
               </div>
             </div>
-            <button class="btn primary" type="button" id="sgGo" disabled>Download signed PDF</button>
+            <button class="btn primary" type="button" id="sgGo" disabled>Download PDF</button>
             <p class="hint" style="color:var(--muted);font-size:13.5px;margin-top:8px" id="sgGoHint">Add a PDF and a signature to continue.</p>
             <div class="status" id="sgStatus" role="status" aria-live="polite"></div>
             <div class="result" id="sgResult">
@@ -1782,7 +1830,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         </div>
       </div>
       <div class="subpanel" id="sub-reduce" role="tabpanel" aria-labelledby="subtab-reduce" hidden>
-        <h3 class="tooltitle">Reduce a PDF to an exact target</h3>
+        <h3 class="tooltitle">Shrink PDF</h3>
         <p class="toollede">Tell Passovia the limit — 200 KB, 500 KB, 1 MB, 2 MB — and it works down through quality levels to land at or under it, keeping as much sharpness as the target allows. Best for scanned documents and image-heavy PDFs.</p>
       <div class="notice"><strong>How this works — please read</strong>
         To hit an exact target, Passovia rebuilds the PDF from rendered page images, trying quality levels until it fits. That shrinks scan-heavy files a lot, but selectable/searchable text, links and form fields become part of the page image and will no longer work. Keep your original if you need those. If your PDF is already under the target, Passovia hands it back unchanged. (Merge, page tools and signing above keep the original pages intact.)</div>
@@ -1790,11 +1838,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         <div>
           <div class="drop" id="dDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
-            <p class="big">Drop your PDF here</p>
-            <p class="small">Processed on this device · password-protected PDFs can’t be opened</p>
+            <p class="big">Drop file</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="dFile">Browse files</button>
-              <button class="btn" type="button" id="dSample">Try a sample PDF</button>
+              <button class="btn" type="button" data-browse="dFile">Choose file</button>
+              <button class="btn" type="button" id="dSample">Try sample</button>
             </div>
           </div>
           <div class="preview" id="dPreview" hidden>
@@ -1846,7 +1893,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             </div>
             <p class="hint">Text-only PDFs are already tiny — rebuilding them as images can make them bigger. Passovia will tell you honestly if that happens.</p>
           </div>
-          <button class="btn primary" type="button" id="dGo" disabled>Reduce my PDF</button>
+          <button class="btn primary" type="button" id="dGo" disabled>Shrink PDF</button>
           <div class="progress" id="dProgress" aria-hidden="true"><i></i></div>
           <div class="status" id="dStatus" role="status" aria-live="polite"></div>
           <div class="result" id="dResult">
@@ -1864,14 +1911,13 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-metadata" role="tabpanel" aria-labelledby="subtab-metadata" hidden>
-        <h3 class="tooltitle">PDF metadata editor &amp; remover</h3>
+        <h3 class="tooltitle">PDF metadata</h3>
         <p class="toollede">See and change the title, author and other document properties hidden inside a PDF — or strip them all before sharing. Page content is untouched. To add or remove a password, use the Password tab.</p>
         <div class="grid">
           <div>
             <div class="drop" id="pmDrop">
-              <p class="big">Drop your PDF here</p>
-              <p class="small">Metadata is read on this device</p>
-              <div class="drop-actions"><button class="btn" type="button" data-browse="pmFile">Browse files</button></div>
+              <p class="big">Drop file</p>
+              <div class="drop-actions"><button class="btn" type="button" data-browse="pmFile">Choose file</button></div>
             </div>
             <div class="preview" id="pmPreview" hidden>
               <div class="filemeta">
@@ -1887,7 +1933,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <div class="field"><label for="pmAuthor">Author</label><input type="text" id="pmAuthor" autocomplete="off" /></div>
             <div class="field"><label for="pmSubject">Subject</label><input type="text" id="pmSubject" autocomplete="off" /></div>
             <div class="field"><label for="pmKeywords">Keywords (comma-separated)</label><input type="text" id="pmKeywords" autocomplete="off" /></div>
-            <button class="btn primary" type="button" id="pmGo" disabled>Save metadata</button>
+            <button class="btn primary" type="button" id="pmGo" disabled>Save</button>
             <button class="btn" type="button" id="pmStrip" disabled style="width:100%;margin-top:10px">Strip all metadata</button>
             <div class="status" id="pmStatus" role="status" aria-live="polite"></div>
             <div class="result" id="pmResult">
@@ -1905,16 +1951,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
       <!-- ============ PDF PASSWORD ============ -->
       <div class="subpanel" id="sub-password" role="tabpanel" aria-labelledby="subtab-password" hidden>
-        <h3 class="tooltitle">PDF password — protect &amp; unlock</h3>
+        <h3 class="tooltitle">PDF password</h3>
         <p class="toollede">Add an open-password so only people who know it can read the PDF, or remove the password from a file you own using the correct password. Passovia cannot — and will not try to — crack a password you don’t know.</p>
         <div class="grid">
           <div>
             <div class="drop" id="pwDrop">
-              <p class="big">Drop your PDF here</p>
-              <p class="small">Protected or unprotected · password handling stays on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="pwFile">Browse files</button>
-                <button class="btn" type="button" id="pwSample">Try a sample PDF</button>
+                <button class="btn" type="button" data-browse="pwFile">Choose file</button>
+                <button class="btn" type="button" id="pwSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="pwFile" accept=".pdf,application/pdf" aria-label="Choose a PDF to protect or unlock" />
@@ -1946,7 +1991,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <option value="AES-128">AES-128 — opens in older readers too</option>
               </select>
               <p class="hint">If the recipient’s reader refuses the file, re-protect with AES-128.</p></div>
-            <button class="btn primary" type="button" id="pwGo" disabled>Protect this PDF</button>
+            <button class="btn primary" type="button" id="pwGo" disabled>Protect</button>
             <div class="status" id="pwStatus" role="status" aria-live="polite"></div>
             <div class="result" id="pwResult">
               <h3>Your PDF <span class="badge" id="pwBadge"></span></h3>
@@ -1964,16 +2009,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
 
       <!-- ============ PDF STAMP ============ -->
       <div class="subpanel" id="sub-stamp" role="tabpanel" aria-labelledby="subtab-stamp" hidden>
-        <h3 class="tooltitle">Page numbers, header, footer &amp; watermark</h3>
+        <h3 class="tooltitle">Stamp PDF</h3>
         <p class="toollede">Stamp every page of a PDF: page numbers for a thesis or application bundle, a header or footer line, or a diagonal watermark like “COPY” or “DRAFT”. Original pages and text stay intact.</p>
         <div class="grid">
           <div>
             <div class="drop" id="stDrop">
-              <p class="big">Drop your PDF here</p>
-              <p class="small">Stamps are added on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="stFile">Browse files</button>
-                <button class="btn" type="button" id="stSample">Try a sample PDF</button>
+                <button class="btn" type="button" data-browse="stFile">Choose file</button>
+                <button class="btn" type="button" id="stSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="stFile" accept=".pdf,application/pdf" aria-label="Choose a PDF to stamp" />
@@ -2017,7 +2061,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             </div>
             <div class="field"><label for="stSkipFirst">First page</label>
               <select id="stSkipFirst"><option value="stamp" selected>Stamp it too</option><option value="skip">Leave the cover page clean</option></select></div>
-            <button class="btn primary" type="button" id="stGo" disabled>Stamp every page</button>
+            <button class="btn primary" type="button" id="stGo" disabled>Stamp</button>
             <div class="status" id="stStatus" role="status" aria-live="polite"></div>
             <div class="result" id="stResult">
               <h3>Your stamped PDF <span class="badge" id="stBadge"></span></h3>
@@ -2035,29 +2079,29 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
 
       <!-- ============ PDF COMPARE ============ -->
       <div class="subpanel" id="sub-compare" role="tabpanel" aria-labelledby="subtab-compare" hidden>
-        <h3 class="tooltitle">Compare two PDFs</h3>
+        <h3 class="tooltitle">Compare PDFs</h3>
         <p class="toollede">Is this the same contract, thesis draft or certificate as that one? Passovia compares size, pages and the actual text, and shows which lines were added or removed.</p>
         <div class="grid">
           <div>
             <div class="drop" id="cpDropA">
-              <p class="big">First PDF</p>
+              <p class="big">Drop file</p>
               <p class="small" id="cpNameA">Drop the original here</p>
-              <div class="drop-actions"><button class="btn" type="button" data-browse="cpFileA">Browse files</button></div>
+              <div class="drop-actions"><button class="btn" type="button" data-browse="cpFileA">Choose file</button></div>
             </div>
             <input class="sr-only" type="file" id="cpFileA" accept=".pdf,application/pdf" aria-label="Choose the first PDF" />
             <div class="drop" id="cpDropB" style="margin-top:14px">
-              <p class="big">Second PDF</p>
+              <p class="big">Drop file</p>
               <p class="small" id="cpNameB">Drop the version to compare here</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="cpFileB">Browse files</button>
-                <button class="btn" type="button" id="cpSample">Try sample pair</button>
+                <button class="btn" type="button" data-browse="cpFileB">Choose file</button>
+                <button class="btn" type="button" id="cpSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="cpFileB" accept=".pdf,application/pdf" aria-label="Choose the second PDF" />
           </div>
           <div>
             <p class="hint" style="margin-top:0">Comparison reads the selectable text. Scanned PDFs with no text layer can only be compared by pages and size — run OCR first if you need their words compared. Layout-only changes (fonts, spacing) won’t show as text differences.</p>
-            <button class="btn primary" type="button" id="cpGo" disabled>Compare these PDFs</button>
+            <button class="btn primary" type="button" id="cpGo" disabled>Compare</button>
             <div class="status" id="cpStatus" role="status" aria-live="polite"></div>
             <div id="cpReport" style="margin-top:16px"></div>
           </div>
@@ -2066,16 +2110,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
 
       <!-- ============ PDF FORM FILLER ============ -->
       <div class="subpanel" id="sub-form" role="tabpanel" aria-labelledby="subtab-form" hidden>
-        <h3 class="tooltitle">PDF form filler</h3>
+        <h3 class="tooltitle">Fill form</h3>
         <p class="toollede">Application forms with fillable fields, filled in your browser and downloaded ready to send. If the form has no fields, use Sign PDF to place text and a signature on the page instead.</p>
         <div class="grid">
           <div>
             <div class="drop" id="fmDrop">
-              <p class="big">Drop a fillable PDF form here</p>
-              <p class="small">Fields are read and filled on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="fmFile">Browse files</button>
-                <button class="btn" type="button" id="fmSample">Try a sample form</button>
+                <button class="btn" type="button" data-browse="fmFile">Choose file</button>
+                <button class="btn" type="button" id="fmSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="fmFile" accept=".pdf,application/pdf" aria-label="Choose a PDF form" />
@@ -2095,7 +2138,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <option value="keep">Keep fields editable</option>
               </select>
               <p class="hint">Flattening turns answers into ordinary page content so they can’t be changed accidentally — most offices prefer it.</p></div>
-            <button class="btn primary" type="button" id="fmGo" disabled>Fill &amp; download form</button>
+            <button class="btn primary" type="button" id="fmGo" disabled>Fill &amp; download</button>
             <div class="status" id="fmStatus" role="status" aria-live="polite"></div>
             <div class="result" id="fmResult">
               <h3>Your filled form <span class="badge" id="fmBadge"></span></h3>
@@ -2113,16 +2156,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
 
       <!-- ============ PDF EXPORT ============ -->
       <div class="subpanel" id="sub-export" role="tabpanel" aria-labelledby="subtab-export" hidden>
-        <h3 class="tooltitle">PDF to Excel &amp; PowerPoint</h3>
+        <h3 class="tooltitle">PDF to Excel</h3>
         <p class="toollede">Pull tables out of a PDF into a spreadsheet you can sort and total, or turn each page into a PowerPoint slide for presenting.</p>
         <div class="grid">
           <div>
             <div class="drop" id="pxDrop">
-              <p class="big">Drop your PDF here</p>
-              <p class="small">Converted on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="pxFile">Browse files</button>
-                <button class="btn" type="button" id="pxSample">Try a sample table PDF</button>
+                <button class="btn" type="button" data-browse="pxFile">Choose file</button>
+                <button class="btn" type="button" id="pxSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="pxFile" accept=".pdf,application/pdf" aria-label="Choose a PDF to export" />
@@ -2160,8 +2202,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ APPLICATION PACK ============ -->
     <section class="panel" id="panel-pack" role="tabpanel" aria-labelledby="tab-pack" hidden>
       <div class="panel-head">
-        <h2>Application Pack — every file, ready to upload</h2>
-        <p>Add your photo, signature and documents, set each portal rule once, and Passovia processes everything, checks it against the rules, renames it cleanly and hands you one ZIP. Nothing leaves your device.</p>
+        <h2>Application pack</h2>
+        <p>Photo + signature + documents. One ZIP.</p>
       </div>
       <div class="packgrid">
         <div class="packslot" id="pkPhotoSlot">
@@ -2239,10 +2281,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         </div>
       </div>
       <div class="toolbar" style="margin-top:20px">
-        <button class="btn" type="button" id="pkSample">Try a sample pack</button>
+        <button class="btn" type="button" id="pkSample">Try sample</button>
         <span class="spacer"></span>
       </div>
-      <button class="btn primary" type="button" id="pkGo">Build my application pack</button>
+      <button class="btn primary" type="button" id="pkGo">Make pack (ZIP)</button>
       <div class="progress" id="pkProgress" aria-hidden="true"><i></i></div>
       <div class="status" id="pkStatus" role="status" aria-live="polite"></div>
       <div class="result" id="pkResult">
@@ -2256,18 +2298,17 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ BATCH ============ -->
     <section class="panel" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" hidden>
       <div class="panel-head">
-        <h2>Batch compress &amp; convert images</h2>
-        <p>Many photos, one rule: same format, same KB range, same size cap. HEIC photos from iPhones are converted too. Download results one by one or as a single ZIP.</p>
+        <h2>Batch photos</h2>
+        <p>Many photos. One ZIP.</p>
       </div>
       <div class="grid">
         <div>
           <div class="drop" id="btDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 3v18M16 3v18M3 9h5M3 15h5M16 9h5M16 15h5"/></svg>
-            <p class="big">Drop images here</p>
-            <p class="small">JPG, PNG, WebP, GIF, BMP or HEIC/HEIF · up to 60 files</p>
+            <p class="big">Drop file</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="btFiles">Browse files</button>
-              <button class="btn" type="button" id="btSample">Try sample images</button>
+              <button class="btn" type="button" data-browse="btFiles">Choose file</button>
+              <button class="btn" type="button" id="btSample">Try sample</button>
             </div>
           </div>
           <input class="sr-only" type="file" id="btFiles" multiple accept="image/*,.heic,.heif" aria-label="Choose images for batch processing" />
@@ -2317,7 +2358,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             </div>
             <p class="hint">Aspect ratio is kept; images are never enlarged.</p>
           </div>
-          <button class="btn primary" type="button" id="btGo" disabled>Process batch</button>
+          <button class="btn primary" type="button" id="btGo" disabled>Compress all</button>
           <div class="progress" id="btProgress" aria-hidden="true"><i></i></div>
           <div class="status" id="btStatus" role="status" aria-live="polite"></div>
           <div class="result" id="btResult">
@@ -2333,8 +2374,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ PRIVACY ============ -->
     <section class="panel" id="panel-privacy" role="tabpanel" aria-labelledby="tab-privacy" hidden>
       <div class="panel-head">
-        <h2>Privacy tools — metadata, DPI &amp; redaction</h2>
-        <p>See the hidden data inside a photo (location, device, date), strip it out, fix the DPI a portal demands, or black out ID numbers and faces before you share a document. All on your device.</p>
+        <h2>Privacy</h2>
+        <p>Remove location. Hide parts.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="Privacy tools">
         <button class="subtab" role="tab" id="subtab-meta" aria-controls="sub-meta" aria-selected="true" data-sub="meta">Metadata &amp; DPI</button>
@@ -2345,11 +2386,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="drop" id="mtDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-              <p class="big">Drop a photo here</p>
-              <p class="small">JPG, PNG, WebP or HEIC · metadata is read locally, never sent anywhere</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="mtFile">Browse files</button>
-                <button class="btn" type="button" id="mtSample">Try a sample with GPS data</button>
+                <button class="btn" type="button" data-browse="mtFile">Choose file</button>
+                <button class="btn" type="button" id="mtSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="mtFile" accept="image/*,.heic,.heif" aria-label="Choose a photo to inspect" />
@@ -2398,11 +2438,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="drop" id="rdDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="7" y="9" width="10" height="4" fill="currentColor" stroke="none"/></svg>
-              <p class="big">Drop an image or PDF here</p>
-              <p class="small">JPG, PNG, WebP, HEIC or PDF</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="rdFile">Browse files</button>
-                <button class="btn" type="button" id="rdSample">Try a sample ID card</button>
+                <button class="btn" type="button" data-browse="rdFile">Choose file</button>
+                <button class="btn" type="button" id="rdSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="rdFile" accept="image/*,.pdf,.heic,.heif" aria-label="Choose a file to redact" />
@@ -2415,7 +2454,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <canvas id="rdCanvas" aria-label="Document preview. Drag to draw a redaction rectangle."></canvas>
               <div id="rdBoxes"></div>
             </div>
-            <p class="hintline" id="rdHint" hidden>Drag on the document to cover something. Rectangles are remembered per page.</p>
+            <p class="hintline" id="rdHint" hidden>Drag to cover.</p>
           </div>
           <div>
             <div class="field">
@@ -2432,7 +2471,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <button class="btn small danger" type="button" id="rdClear" disabled>Clear boxes</button>
             </div>
             <p class="summaryline" id="rdSummary">No boxes yet.</p>
-            <button class="btn primary" type="button" id="rdGo" disabled style="margin-top:14px">Download redacted copy</button>
+            <button class="btn primary" type="button" id="rdGo" disabled style="margin-top:14px">Download</button>
             <div class="status" id="rdStatus" role="status" aria-live="polite"></div>
           </div>
         </div>
@@ -2442,8 +2481,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ MORE TOOLS ============ -->
     <section class="panel" id="panel-more" role="tabpanel" aria-labelledby="tab-more" hidden>
       <div class="panel-head">
-        <h2>More free tools</h2>
-        <p>QR codes that never expire, ZIP files without an account, and a full audio studio — trim, merge, speed up and shrink voice notes to MP3. The other jobs that usually end at a sign-up wall.</p>
+        <h2>More</h2>
+        <p>QR · ZIP · Audio.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="More tools">
         <button class="subtab" role="tab" id="subtab-qr" aria-controls="sub-qr" aria-selected="true" data-sub="qr">QR code</button>
@@ -2496,7 +2535,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <div class="field"><label for="qrBg">Background</label><input type="color" id="qrBg" value="#ffffff" style="width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:6px" /></div>
             </div>
             <p class="hint">Keep strong contrast (dark code on light background) or scanners will struggle.</p>
-            <button class="btn primary" type="button" id="qrGo">Make my QR code</button>
+            <button class="btn primary" type="button" id="qrGo">Make QR</button>
             <div class="status" id="qrStatus" role="status" aria-live="polite"></div>
           </div>
           <div>
@@ -2511,12 +2550,11 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       <div class="subpanel" id="sub-zip" role="tabpanel" aria-labelledby="subtab-zip" hidden>
         <div class="grid">
           <div>
-            <h3 class="tooltitle">Create a ZIP</h3>
+            <h3 class="tooltitle">Make ZIP</h3>
             <p class="toollede">Bundle documents for one upload slot or one email attachment.</p>
             <div class="drop" id="zpDrop">
-              <p class="big">Drop files to zip</p>
-              <p class="small">Any files · stored without recompression, so photos keep their quality</p>
-              <div class="drop-actions"><button class="btn" type="button" data-browse="zpFiles">Browse files</button></div>
+              <p class="big">Drop file</p>
+              <div class="drop-actions"><button class="btn" type="button" data-browse="zpFiles">Choose file</button></div>
             </div>
             <input class="sr-only" type="file" id="zpFiles" multiple aria-label="Choose files to zip" />
             <ol class="filelist" id="zpList" aria-label="Files to zip"></ol>
@@ -2524,13 +2562,12 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <div class="status" id="zpStatus" role="status" aria-live="polite"></div>
           </div>
           <div>
-            <h3 class="tooltitle">Open a ZIP</h3>
+            <h3 class="tooltitle">Open ZIP</h3>
             <p class="toollede">See what’s inside and save the files you need — no account, nothing uploaded. Password-protected ZIPs can’t be opened.</p>
             <div class="drop" id="zxDrop">
-              <p class="big">Drop a ZIP here</p>
-              <p class="small">.zip files · contents stay on your device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions"><button class="btn" type="button" data-browse="zxFile">Browse ZIP</button>
-              <button class="btn" type="button" id="zxSample">Try a sample ZIP</button></div>
+              <button class="btn" type="button" id="zxSample">Try sample</button></div>
             </div>
             <input class="sr-only" type="file" id="zxFile" accept=".zip,application/zip" aria-label="Choose a ZIP to open" />
             <ol class="filelist" id="zxList" aria-label="ZIP contents"></ol>
@@ -2543,11 +2580,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="drop" id="auDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="15" r="3"/></svg>
-              <p class="big">Drop an audio file here</p>
-              <p class="small">MP3, WAV, M4A, OGG or FLAC (whatever your browser can play)</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="auFile">Browse files</button>
-                <button class="btn" type="button" id="auSample">Try a sample tone</button>
+                <button class="btn" type="button" data-browse="auFile">Choose file</button>
+                <button class="btn" type="button" id="auSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="auFile" accept="audio/*" aria-label="Choose an audio file" />
@@ -2611,7 +2647,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <ol class="filelist" id="auExtraList" aria-label="Clips to append"></ol>
             </div>
             <p class="hint">Mono at 16 kHz with 32–64 kbps MP3 makes voice recordings tiny enough for any portal. WAV stays available when a form insists on uncompressed audio.</p>
-            <button class="btn primary" type="button" id="auGo" disabled>Process &amp; download audio</button>
+            <button class="btn primary" type="button" id="auGo" disabled>Download audio</button>
             <div class="status" id="auStatus" role="status" aria-live="polite"></div>
             <div class="result" id="auResult">
               <h3>Your audio <span class="badge" id="auBadge"></span></h3>
@@ -2630,8 +2666,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ OCR ============ -->
     <section class="panel" id="panel-ocr" role="tabpanel" aria-labelledby="tab-ocr" hidden>
       <div class="panel-head">
-        <h2>OCR — turn a scan into editable text</h2>
-        <p>Photographed a letter, certificate or form and need the words, not the picture? Passovia reads the text on your device and gives you an editable copy — no upload, no account, no page limit counter.</p>
+        <h2>OCR</h2>
+        <p>Scan to text.</p>
       </div>
       <div class="notice"><strong>English text, first use downloads the reader</strong>
         The OCR engine and English language data (about 6 MB) load from Passovia itself the first time you run it, then work offline. Other languages and handwriting are not supported yet — typed or clearly printed English works best, straight-on and in even light.</div>
@@ -2639,11 +2675,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         <div>
           <div class="drop" id="ocDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 9h8M8 13h5"/></svg>
-            <p class="big">Drop a scan or photo here</p>
-            <p class="small">JPG, PNG, WebP or a scanned PDF · processed on this device</p>
+            <p class="big">Drop file</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="ocFile">Browse files</button>
-              <button class="btn" type="button" id="ocSample">Try a sample scan</button>
+              <button class="btn" type="button" data-browse="ocFile">Choose file</button>
+              <button class="btn" type="button" id="ocSample">Try sample</button>
             </div>
           </div>
           <input class="sr-only" type="file" id="ocFile" accept="image/*,.pdf,application/pdf" aria-label="Choose an image or PDF to read text from" />
@@ -2668,7 +2703,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               </select>
               <p class="hint">Auto helps with grey paper and shadows. If results look worse, try None.</p></div>
           </div>
-          <button class="btn primary" type="button" id="ocGo" disabled>Read the text</button>
+          <button class="btn primary" type="button" id="ocGo" disabled>Read text</button>
           <div class="progress" id="ocProgress" aria-hidden="true"><i></i></div>
           <div class="status" id="ocStatus" role="status" aria-live="polite"></div>
           <div class="result" id="ocResult">
@@ -2693,8 +2728,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ VIDEO ============ -->
     <section class="panel" id="panel-video" role="tabpanel" aria-labelledby="tab-video" hidden>
       <div class="panel-head">
-        <h2>Video tools — shrink, background, captions</h2>
-        <p>Too big for WhatsApp, email or the application portal? Shrink a clip to a target size, give it a custom background, or turn its speech into timed captions — all on your device, nothing uploaded.</p>
+        <h2>Video</h2>
+        <p>Shrink · Background · Captions.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="Video tools">
         <button class="subtab" role="tab" id="subtab-shrink" aria-controls="sub-shrink" aria-selected="true" data-sub="shrink">Shrink</button>
@@ -2703,7 +2738,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-shrink" role="tabpanel" aria-labelledby="subtab-shrink">
-      <h3 class="tooltitle">Video shrinker — any size, fast</h3>
+      <h3 class="tooltitle">Shrink video</h3>
       <p class="toollede">Shrink to a target size, trim the ends, pull out the audio, grab a frame, or turn a few seconds into a GIF.</p>
       <div class="notice"><strong>Honest limits</strong>
         MP4/MOV clips shrink with your device’s hardware H.264 encoder where the browser supports WebCodecs (Chrome, Edge, recent Safari) — usually several times faster than real time, out as MP4. Other formats (WebM, some MOV/HEVC) record in real time, so a 60-second clip takes about 60 seconds, and come out as WebM or MP4 depending on the browser. Any target from a few hundred KB to 100 MB works; if a target is too small for the clip’s length, Passovia warns you and suggests a sensible minimum. Very long or 4K videos can crash a phone tab — trim first.</div>
@@ -2711,11 +2746,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         <div>
           <div class="drop" id="vdDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
-            <p class="big">Drop a video here</p>
-            <p class="small">MP4, WebM or MOV (whatever your browser can play) · stays on this device</p>
+            <p class="big">Drop file</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="vdFile">Browse files</button>
-              <button class="btn" type="button" id="vdSample">Try a sample clip</button>
+              <button class="btn" type="button" data-browse="vdFile">Choose file</button>
+              <button class="btn" type="button" id="vdSample">Try sample</button>
             </div>
           </div>
           <input class="sr-only" type="file" id="vdFile" accept="video/*" aria-label="Choose a video" />
@@ -2814,7 +2848,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div><!-- /sub-shrink -->
 
       <div class="subpanel" id="sub-background" role="tabpanel" aria-labelledby="subtab-background" hidden>
-        <h3 class="tooltitle">Custom video background</h3>
+        <h3 class="tooltitle">Video background</h3>
         <p class="toollede">Replace a green screen or plain wall with your own colour, a photo, a blurred version of the clip itself, or transparency for editing apps.</p>
         <div class="notice"><strong>Works best with a plain background</strong>
           This is colour keying, not AI person segmentation. A green/blue screen or an even, plain wall cuts cleanly; busy rooms, moving shadows and clothes the same colour as the wall will not. Export uses the frame-accurate engine where possible (MP4/H.264, every source frame kept at its original timestamp, so motion doesn’t freeze while sound continues) and only falls back to real-time recording for formats it can’t decode directly or for transparent WebM; the result reports the engine, frame count and any dropped frames. Transparent background exports as WebM with alpha where supported; MP4 cannot hold transparency, so it is composited on the checker pattern instead.</div>
@@ -2822,11 +2856,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="drop" id="vbDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 20c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg>
-              <p class="big">Drop a video here</p>
-              <p class="small">Green screen or plain background works best · stays on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="vbFile">Browse files</button>
-                <button class="btn" type="button" id="vbSample">Try a sample (green screen)</button>
+                <button class="btn" type="button" data-browse="vbFile">Choose file</button>
+                <button class="btn" type="button" id="vbSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="vbFile" accept="video/*" aria-label="Choose a video for background replacement" />
@@ -2903,7 +2936,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <option value="480">480 px — fastest</option>
               </select>
               <p class="hint">Smaller exports key faster and stay smooth on phones. Sound is kept where the browser allows it.</p></div>
-            <button class="btn primary" type="button" id="vbGo" disabled>Export video with new background</button>
+            <button class="btn primary" type="button" id="vbGo" disabled>Export video</button>
             <button class="btn" type="button" id="vbCancel" hidden style="width:100%;margin-top:10px">Cancel export</button>
             <div class="progress" id="vbProgress" aria-hidden="true"><i></i></div>
             <div class="status" id="vbStatus" role="status" aria-live="polite"></div>
@@ -2923,7 +2956,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-captions" role="tabpanel" aria-labelledby="subtab-captions" hidden>
-        <h3 class="tooltitle">Caption Studio — audio → text → timed captions</h3>
+        <h3 class="tooltitle">Captions</h3>
         <p class="toollede">Yes, this works in the browser: take the audio out, get the words however you like, paste them back, and Passovia times the captions to the speech for you.</p>
         <div class="workflow">
           <div class="wstep"><span class="n">Step 1</span><span class="t">Get the audio</span><span class="s">Upload the video and download its MP3/WAV. Transcribe it anywhere — a speech-to-text app, a friend, or by ear.</span></div>
@@ -2934,11 +2967,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="drop" id="capDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h10M7 11h6"/></svg>
-              <p class="big">Drop a video here</p>
-              <p class="small">MP4, WebM or MOV · the video never leaves this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="capFile">Browse files</button>
-                <button class="btn" type="button" id="capSample">Try a sample clip</button>
+                <button class="btn" type="button" data-browse="capFile">Choose file</button>
+                <button class="btn" type="button" id="capSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="capFile" accept="video/*" aria-label="Choose a video to caption" />
@@ -2982,7 +3014,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <div class="field"><label for="capTranscript">Step 2 — paste the transcript text</label>
               <textarea id="capTranscript" rows="7" placeholder="Paste the words spoken in the video here, in order. Punctuation helps Passovia break the captions naturally."></textarea>
               <div class="btnrow">
-                <button class="btn small" type="button" id="capSampleText">Use sample transcript</button>
+                <button class="btn small" type="button" id="capSampleText">Sample text</button>
                 <span class="hint" id="capWordCount" role="status" aria-live="polite"></span>
               </div></div>
             <div class="row">
@@ -2998,7 +3030,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                   <option value="long">Longer cues</option>
                 </select></div>
             </div>
-            <button class="btn primary" type="button" id="capGenerate" disabled>Step 2 — create timed captions</button>
+            <button class="btn primary" type="button" id="capGenerate" disabled>Make captions</button>
             <p class="hint">Timing follows the speech energy word by word. Play it back: use the global offset if everything is uniformly early/late, the per-cue nudge buttons for single lines, or tap-to-sync for perfect-by-ear timing. Click a cue to jump the video to it.</p>
             <div class="capstudio" id="capSyncBox">
               <h4>Sync precision</h4>
@@ -3134,7 +3166,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <button class="btn" type="button" id="capSrt" disabled>Download SRT</button>
                 <button class="btn" type="button" id="capVtt" disabled>Download WebVTT</button>
               </div></div>
-            <button class="btn primary" type="button" id="capBurn" disabled>Export video with captions burned in</button>
+            <button class="btn primary" type="button" id="capBurn" disabled>Export video</button>
             <button class="btn" type="button" id="capCancel" hidden style="width:100%;margin-top:10px">Cancel export</button>
             <p class="hint">Burned-in export uses the frame-accurate engine where possible (MP4/H.264, every source frame kept at its original timestamp, so motion doesn’t freeze while sound continues), and only falls back to real-time recording for formats it can’t decode directly — that fallback can drop frames under load, and the result reports how many. SRT/WebVTT are instant and keep the original quality — use those for YouTube and players that accept subtitle files.</p>
             <div class="progress" id="capProgress" aria-hidden="true"><i></i></div>
@@ -3158,8 +3190,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ IMAGE EDITOR / COLLAGE / SCANNER ============ -->
     <section class="panel" id="panel-editor" role="tabpanel" aria-labelledby="tab-editor" hidden>
       <div class="panel-head">
-        <h2>Image editor, collage &amp; document scanner</h2>
-        <p>Crop, rotate, resize and adjust a photo; tile several into one collage; or straighten a photographed document by its corners and clean it up like a scan. Your own watermark can be added too — Passovia never adds one of its own.</p>
+        <h2>Edit photo</h2>
+        <p>Crop · Collage · Scan · Background.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="Image editor tools">
         <button class="subtab" role="tab" id="subtab-edit" aria-controls="sub-edit" aria-selected="true" data-sub="edit">Edit photo</button>
@@ -3174,11 +3206,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="drop" id="edDrop">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
-              <p class="big">Drop a photo here</p>
-              <p class="small">JPG, PNG, WebP or HEIC · processed on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="edFile">Browse files</button>
-                <button class="btn" type="button" id="edSample">Try a sample photo</button>
+                <button class="btn" type="button" data-browse="edFile">Choose file</button>
+                <button class="btn" type="button" id="edSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="edFile" accept="image/*,.heic,.heif" aria-label="Choose a photo to edit" />
@@ -3250,7 +3281,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <div class="field"><label for="edQuality">Quality <span class="mono" id="edQualityV">92%</span></label>
                 <input type="range" id="edQuality" min="30" max="100" value="92" /></div>
             </div>
-            <button class="btn primary" type="button" id="edGo" disabled>Download edited photo</button>
+            <button class="btn primary" type="button" id="edGo" disabled>Download photo</button>
             <div class="status" id="edStatus" role="status" aria-live="polite"></div>
             <div class="result" id="edResult">
               <h3>Your edited photo <span class="badge" id="edBadge"></span></h3>
@@ -3268,16 +3299,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-collage" role="tabpanel" aria-labelledby="subtab-collage" hidden>
-        <h3 class="tooltitle">Collage / grid maker</h3>
+        <h3 class="tooltitle">Collage</h3>
         <p class="toollede">Tile photos into one image — product grids, before-and-after, ID-photo sheets of different people, or a single upload slot that wants several pictures.</p>
         <div class="grid">
           <div>
             <div class="drop" id="colDrop">
-              <p class="big">Drop photos here</p>
-              <p class="small">Add as many as the grid needs · order = drop order</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="colFiles">Browse files</button>
-                <button class="btn" type="button" id="colSample">Try sample photos</button>
+                <button class="btn" type="button" data-browse="colFiles">Choose file</button>
+                <button class="btn" type="button" id="colSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="colFiles" accept="image/*,.heic,.heif" multiple aria-label="Choose photos for the collage" />
@@ -3306,7 +3336,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <input type="color" id="colBg" value="#ffffff" style="width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);padding:6px" /></div>
             </div>
             <p class="hint">Photos are centre-cropped to square cells. Extra photos beyond the grid are left out; empty cells stay background-coloured.</p>
-            <button class="btn primary" type="button" id="colGo" disabled>Make my collage</button>
+            <button class="btn primary" type="button" id="colGo" disabled>Make collage</button>
             <div class="status" id="colStatus" role="status" aria-live="polite"></div>
             <div class="result" id="colResult">
               <h3>Your collage <span class="badge" id="colBadge"></span></h3>
@@ -3324,16 +3354,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-scan" role="tabpanel" aria-labelledby="subtab-scan" hidden>
-        <h3 class="tooltitle">Document scan straightener</h3>
+        <h3 class="tooltitle">Scan</h3>
         <p class="toollede">Photographed a document at an angle, with the table showing? Drag the four corner dots onto the document’s corners and Passovia flattens the perspective and cleans the page up like a scanner.</p>
         <div class="grid">
           <div>
             <div class="drop" id="scDrop">
-              <p class="big">Drop a document photo here</p>
-              <p class="small">JPG, PNG, WebP or HEIC · processed on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="scFile">Browse files</button>
-                <button class="btn" type="button" id="scSample">Try a sample document</button>
+                <button class="btn" type="button" data-browse="scFile">Choose file</button>
+                <button class="btn" type="button" id="scSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="scFile" accept="image/*,.heic,.heif" aria-label="Choose a document photo to straighten" />
@@ -3373,7 +3402,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <option value="auto">Match the document’s shape</option>
               </select>
               <p class="hint">If the document is wider than tall, the page turns landscape automatically.</p></div>
-            <button class="btn primary" type="button" id="scGo" disabled>Straighten &amp; clean up</button>
+            <button class="btn primary" type="button" id="scGo" disabled>Straighten</button>
             <div class="status" id="scStatus" role="status" aria-live="polite"></div>
             <div class="result" id="scResult">
               <h3>Your straightened scan <span class="badge" id="scBadge"></span></h3>
@@ -3393,16 +3422,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         </div>
       </div>
       <div class="subpanel" id="sub-bgremove" role="tabpanel" aria-labelledby="subtab-bgremove" hidden>
-        <h3 class="tooltitle">Photo background remover</h3>
+        <h3 class="tooltitle">Remove background</h3>
         <p class="toollede">Cut a person or product out of a plain background — transparent PNG for designs, or clean white/blue for ID photos and shop listings.</p>
         <div class="grid">
           <div>
             <div class="drop" id="bgDrop">
-              <p class="big">Drop a photo here</p>
-              <p class="small">Works best against a plain wall or backdrop</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="bgFile">Browse files</button>
-                <button class="btn" type="button" id="bgSample">Try a sample portrait</button>
+                <button class="btn" type="button" data-browse="bgFile">Choose file</button>
+                <button class="btn" type="button" id="bgSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="bgFile" accept="image/*,.heic,.heif" aria-label="Choose a photo to remove the background from" />
@@ -3424,7 +3452,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <p class="hint">Raise it if patches of the old background remain; lower it if hair or clothing edges are eaten away.</p></div>
             <div class="field"><label for="bgFeather">Edge feathering <span class="mono" id="bgFeatherV">40</span></label>
               <input type="range" id="bgFeather" min="0" max="100" value="40" /></div>
-            <button class="btn primary" type="button" id="bgGo" disabled>Remove background &amp; download</button>
+            <button class="btn primary" type="button" id="bgGo" disabled>Remove background</button>
             <div class="status" id="bgStatus" role="status" aria-live="polite"></div>
             <p class="hint">This is colour-based removal, not AI segmentation: busy backgrounds, shadows and similar colours won’t cut cleanly. Many authorities require a genuinely plain background for ID photos and may reject edited ones — check the rules.</p>
           </div>
@@ -3432,15 +3460,14 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-restore" role="tabpanel" aria-labelledby="subtab-restore" hidden>
-        <h3 class="tooltitle">Old photo restore &amp; object remover</h3>
+        <h3 class="tooltitle">Restore photo</h3>
         <p class="toollede">Bring a faded family photo back: lift the haze, restore contrast and colour, sharpen gently. Then paint over small distractions — a date stamp, a scratch, a stranger at the edge — on your own photos.</p>
         <div class="grid">
           <div>
             <div class="drop" id="rsDrop">
-              <p class="big">Drop an old photo here</p>
-              <p class="small">A scan or phone photo of the print works</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="rsFile">Browse files</button>
+                <button class="btn" type="button" data-browse="rsFile">Choose file</button>
                 <button class="btn" type="button" id="rsSample">Try a faded sample</button>
               </div>
             </div>
@@ -3473,7 +3500,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <button class="btn small" type="button" id="rsRestore" disabled>Restore photo</button>
               <button class="btn small" type="button" id="rsInpaint" disabled>Remove painted area</button>
             </div>
-            <button class="btn primary" type="button" id="rsGo" disabled>Download restored photo</button>
+            <button class="btn primary" type="button" id="rsGo" disabled>Download photo</button>
             <div class="status" id="rsStatus" role="status" aria-live="polite"></div>
             <p class="hint">Only edit photos you own or have permission to edit. Removing watermarks from other people’s work isn’t what this is for.</p>
           </div>
@@ -3484,8 +3511,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ PRESETS ============ -->
     <section class="panel" id="panel-presets" role="tabpanel" aria-labelledby="tab-presets" hidden>
       <div class="panel-head">
-        <h2>Portal presets &amp; ID photo sizes</h2>
-        <p>Common application rule patterns, ready to apply in one tap. Pick the pattern closest to what your portal asked for, then adjust any number that differs.</p>
+        <h2>Sizes</h2>
+        <p>Tap a size to apply it.</p>
       </div>
       <div class="notice"><strong>Examples, not official rules</strong>
         These are widely used patterns, not any institution’s current requirements. Portals change their rules — always compare against the exact sizes on your application page before submitting, and edit the numbers in the Application Pack if yours differ.</div>
@@ -3505,8 +3532,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ RESUME / CV ============ -->
     <section class="panel" id="panel-resume" role="tabpanel" aria-labelledby="tab-resume" hidden>
       <div class="panel-head">
-        <h2>Resume / CV &amp; cover letter builder</h2>
-        <p>Fill the form, watch the preview, download a clean PDF or Word file. No account, no template paywall — and your career history never leaves this tab.</p>
+        <h2>CV</h2>
+        <p>Fill. Download.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="CV and cover letter">
         <button class="subtab" role="tab" id="subtab-cv" aria-controls="sub-cv" aria-selected="true" data-sub="cv">CV / Resume</button>
@@ -3544,7 +3571,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
               <select id="cvPage"><option value="a4" selected>A4</option><option value="letter">US Letter</option></select></div>
           </div>
           <div class="toolbar">
-            <button class="btn small" type="button" id="cvSample">Fill with sample</button>
+            <button class="btn small" type="button" id="cvSample">Try sample</button>
             <button class="btn small danger" type="button" id="cvClear">Clear form</button>
           </div>
           <p class="hint">Nothing is saved: reload the page and the form is empty again. Download the PDF or Word file to keep your CV.</p>
@@ -3577,7 +3604,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <div class="field"><label for="clClosing">Closing</label>
               <textarea id="clClosing" rows="3" placeholder="I would welcome the chance to discuss… Thank you for your consideration."></textarea></div>
             <div class="toolbar">
-              <button class="btn small" type="button" id="clSample">Fill with sample</button>
+              <button class="btn small" type="button" id="clSample">Try sample</button>
               <button class="btn small" type="button" id="clDraft">Draft from my CV details</button>
             </div>
             <p class="hint">“Draft from my CV details” builds a starting letter from the CV tab — then make it yours. A letter that could be sent to any company convinces none of them.</p>
@@ -3595,8 +3622,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ TEXT & DATA ============ -->
     <section class="panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" hidden>
       <div class="panel-head">
-        <h2>Text, data, subtitles &amp; fonts</h2>
-        <p>The small jobs that usually end at a sign-up wall: format JSON, encode Base64, hash a string, generate a strong password, count words, clean a CSV. Everything runs here — paste nothing you wouldn’t type into your own notes app, and it still never leaves the tab.</p>
+        <h2>Text</h2>
+        <p>Pick a tool. Paste. Copy.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="Text tools">
         <button class="subtab" role="tab" id="subtab-utilities" aria-controls="sub-utilities" aria-selected="true" data-sub="utilities">Utilities</button>
@@ -3628,7 +3655,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <textarea id="txInput" rows="10" spellcheck="false" placeholder="Paste your text or data here…"></textarea>
             <p class="hint" id="txHint"></p></div>
           <div class="toolbar">
-            <button class="btn small" type="button" id="txSample">Try a sample</button>
+            <button class="btn small" type="button" id="txSample">Try sample</button>
             <button class="btn small" type="button" id="txSwap">Use output as input</button>
           </div>
           <button class="btn primary" type="button" id="txGo">Run</button>
@@ -3647,16 +3674,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
       </div>
       <div class="subpanel" id="sub-subtitles" role="tabpanel" aria-labelledby="subtab-subtitles" hidden>
-        <h3 class="tooltitle">Subtitle editor (SRT / WebVTT)</h3>
+        <h3 class="tooltitle">Subtitles</h3>
         <p class="toollede">Fix timing drift, shift every cue, renumber, convert between SRT and WebVTT, and edit lines in a table — for your own videos and lectures.</p>
         <div class="grid">
           <div>
             <div class="drop" id="sbDrop">
-              <p class="big">Drop a subtitle file here</p>
-              <p class="small">.srt or .vtt</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="sbFile">Browse files</button>
-                <button class="btn" type="button" id="sbSample">Try sample subtitles</button>
+                <button class="btn" type="button" data-browse="sbFile">Choose file</button>
+                <button class="btn" type="button" id="sbSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="sbFile" accept=".srt,.vtt,text/plain" aria-label="Choose a subtitle file" />
@@ -3690,15 +3716,14 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-fonts" role="tabpanel" aria-labelledby="subtab-fonts" hidden>
-        <h3 class="tooltitle">Font converter — TTF / OTF / WOFF / WOFF2</h3>
+        <h3 class="tooltitle">Convert font</h3>
         <p class="toollede">Shrink a font for your website (WOFF2 is usually 30–50% smaller than TTF), or unpack a web font back to TTF. Preview it live before you ship it.</p>
         <div class="grid">
           <div>
             <div class="drop" id="ftDrop">
-              <p class="big">Drop a font file here</p>
-              <p class="small">.ttf, .otf, .woff or .woff2 · converted on this device</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="ftFile">Browse files</button>
+                <button class="btn" type="button" data-browse="ftFile">Choose file</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="ftFile" accept=".ttf,.otf,.woff,.woff2,font/*" aria-label="Choose a font file" />
@@ -3715,7 +3740,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
                 <option value="ttf">TTF — desktop / unpack</option>
               </select>
               <p class="hint">WOFF2 conversion loads a 950 KB engine from Passovia on first use, then works offline. Only convert fonts you have the licence to use and redistribute.</p></div>
-            <button class="btn primary" type="button" id="ftGo" disabled>Convert &amp; download font</button>
+            <button class="btn primary" type="button" id="ftGo" disabled>Convert font</button>
             <div class="status" id="ftStatus" role="status" aria-live="polite"></div>
             <div class="result" id="ftResult">
               <h3>Your font <span class="badge" id="ftBadge"></span></h3>
@@ -3738,18 +3763,17 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ FILE CHECKER ============ -->
     <section class="panel" id="panel-checker" role="tabpanel" aria-labelledby="tab-checker" hidden>
       <div class="panel-head">
-        <h2>File checker — will it pass the upload?</h2>
-        <p>Drop any file to see what it really is: type, size, dimensions, pages or duration, hidden metadata — then test it against the exact rules your portal gave you before you submit.</p>
+        <h2>Checker</h2>
+        <p>Will your file pass?</p>
       </div>
       <div class="grid">
         <div>
           <div class="drop" id="ckDrop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11l2 2 3.5-3.5"/></svg>
-            <p class="big">Drop any file here</p>
-            <p class="small">Photo, PDF, document, audio, video, ZIP… · inspected on this device</p>
+            <p class="big">Drop file</p>
             <div class="drop-actions">
-              <button class="btn" type="button" data-browse="ckFile">Browse files</button>
-              <button class="btn" type="button" id="ckSample">Try a sample photo</button>
+              <button class="btn" type="button" data-browse="ckFile">Choose file</button>
+              <button class="btn" type="button" id="ckSample">Try sample</button>
             </div>
           </div>
           <input class="sr-only" type="file" id="ckFile" aria-label="Choose a file to inspect" />
@@ -3783,7 +3807,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
             <div class="field"><label for="ckMaxPages">Maximum PDF pages</label>
               <input type="number" id="ckMaxPages" placeholder="e.g. 5" min="1" inputmode="numeric" /></div>
           </div>
-          <button class="btn primary" type="button" id="ckGo" disabled>Check my file</button>
+          <button class="btn primary" type="button" id="ckGo" disabled>Check</button>
           <div class="status" id="ckStatus" role="status" aria-live="polite"></div>
           <div id="ckVerdict" style="margin-top:16px"></div>
         </div>
@@ -3793,8 +3817,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ STUDIO ============ -->
     <section class="panel" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
       <div class="panel-head">
-        <h2>Design studio — logo, meme, social sizes, favicon</h2>
-        <p>Quick graphics without a design account: a clean text-and-mark logo, a meme, photos resized for every social platform, and a full favicon pack for your website.</p>
+        <h2>Design</h2>
+        <p>Logo · Meme · Social · Favicon.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="Design studio tools">
         <button class="subtab" role="tab" id="subtab-logo" aria-controls="sub-logo" aria-selected="true" data-sub="logo">Logo maker</button>
@@ -3855,11 +3879,10 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
         <div class="grid">
           <div>
             <div class="drop" id="mmDrop">
-              <p class="big">Drop a photo here</p>
-              <p class="small">Or use the sample scene</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="mmFile">Browse files</button>
-                <button class="btn" type="button" id="mmSample">Try a sample photo</button>
+                <button class="btn" type="button" data-browse="mmFile">Choose file</button>
+                <button class="btn" type="button" id="mmSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="mmFile" accept="image/*,.heic,.heif" aria-label="Choose a meme photo" />
@@ -3872,23 +3895,22 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           </div>
           <div>
             <div class="preview"><div class="imgbox"><img id="mmImg" alt="Meme preview" /></div></div>
-            <button class="btn primary" type="button" id="mmGo" style="margin-top:14px">Download meme (JPG)</button>
+            <button class="btn primary" type="button" id="mmGo" style="margin-top:14px">Download meme</button>
             <div class="status" id="mmStatus" role="status" aria-live="polite"></div>
           </div>
         </div>
       </div>
 
       <div class="subpanel" id="sub-social" role="tabpanel" aria-labelledby="subtab-social" hidden>
-        <h3 class="tooltitle">Social media resizer</h3>
+        <h3 class="tooltitle">Social sizes</h3>
         <p class="toollede">One photo, every platform size — profile pictures, posts, stories, banners and thumbnails, centre-cropped and downloaded together or one by one.</p>
         <div class="grid">
           <div>
             <div class="drop" id="soDrop">
-              <p class="big">Drop a photo here</p>
-              <p class="small">Square-ish, high-resolution photos crop best</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="soFile">Browse files</button>
-                <button class="btn" type="button" id="soSample">Try a sample photo</button>
+                <button class="btn" type="button" data-browse="soFile">Choose file</button>
+                <button class="btn" type="button" id="soSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="soFile" accept="image/*,.heic,.heif" aria-label="Choose a photo to resize for social media" />
@@ -3899,7 +3921,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           </div>
           <div>
             <div id="soList"></div>
-            <button class="btn primary" type="button" id="soAll" disabled style="margin-top:14px">Download all as ZIP</button>
+            <button class="btn primary" type="button" id="soAll" disabled style="margin-top:14px">Download ZIP</button>
             <div class="status" id="soStatus" role="status" aria-live="polite"></div>
             <p class="hint">Sizes are the platforms’ commonly recommended upload dimensions; apps may crop further in their own UI, so keep faces away from the edges.</p>
           </div>
@@ -3907,16 +3929,15 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
       </div>
 
       <div class="subpanel" id="sub-favicon" role="tabpanel" aria-labelledby="subtab-favicon" hidden>
-        <h3 class="tooltitle">Favicon generator — full pack</h3>
+        <h3 class="tooltitle">Favicon</h3>
         <p class="toollede">Turn a logo or photo into every icon a website needs: favicon.ico, PNG sizes, Apple touch icon, Android/PWA icons, plus the HTML snippet to paste in.</p>
         <div class="grid">
           <div>
             <div class="drop" id="fvDrop">
-              <p class="big">Drop a square logo here</p>
-              <p class="small">PNG with transparency works best</p>
+              <p class="big">Drop file</p>
               <div class="drop-actions">
-                <button class="btn" type="button" data-browse="fvFile">Browse files</button>
-                <button class="btn" type="button" id="fvSample">Use a sample mark</button>
+                <button class="btn" type="button" data-browse="fvFile">Choose file</button>
+                <button class="btn" type="button" id="fvSample">Try sample</button>
               </div>
             </div>
             <input class="sr-only" type="file" id="fvFile" accept="image/*,.heic,.heif" aria-label="Choose a logo for favicons" />
@@ -3931,7 +3952,7 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
           <div>
             <div class="preview"><div class="imgbox"><img id="fvImg" alt="Favicon preview" hidden />
               <span id="fvEmpty" style="color:var(--muted);padding:30px;text-align:center">Your icon will appear here.</span></div></div>
-            <button class="btn primary" type="button" id="fvGo" disabled style="margin-top:14px">Download favicon pack (ZIP)</button>
+            <button class="btn primary" type="button" id="fvGo" disabled style="margin-top:14px">Download ZIP</button>
             <div class="field" style="margin-top:14px"><label for="fvHtml">Paste this into your page &lt;head&gt;</label>
               <textarea id="fvHtml" rows="6" readonly spellcheck="false"></textarea></div>
             <div class="toolbar"><button class="btn small" type="button" id="fvCopy">Copy HTML snippet</button></div>
@@ -3944,8 +3965,8 @@ input[type="color"]{width:100%;min-height:46px;border:1px solid var(--line-stron
     <!-- ============ BUSINESS ============ -->
     <section class="panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business" hidden>
       <div class="panel-head">
-        <h2>Business maker — certificates, invoices, cards, flyers</h2>
-        <p>The paperwork of a small business, school or event: bulk certificates from a name list, invoices and receipts, printable business cards, flyers, and a QR price-list for your counter.</p>
+        <h2>Business</h2>
+        <p>Certificates · Invoices · Cards · Flyers.</p>
       </div>
       <div class="subtabs" role="tablist" aria-label="Business tools">
         <button class="subtab" role="tab" id="subtab-cert" aria-controls="sub-cert" aria-selected="true" data-sub="cert">Certificates</button>
@@ -4099,7 +4120,7 @@ First lesson free — bring a friend</textarea></div>
             <div class="field"><label for="flPhoto">Photo (optional)</label>
               <div class="drop-actions" style="justify-content:flex-start">
                 <button class="btn small" type="button" data-browse="flFile">Choose photo</button>
-                <button class="btn small" type="button" id="flSample">Sample photo</button>
+                <button class="btn small" type="button" id="flSample">Try sample</button>
                 <span class="hint" id="flPhotoName" style="margin:0"></span>
               </div>
               <input class="sr-only" type="file" id="flFile" accept="image/*,.heic,.heif" aria-label="Choose a flyer photo" /></div>
@@ -4151,220 +4172,25 @@ Injera firfir | 250</textarea></div>
   </div>
 </div>
 
-<!-- ============ TOOL DIRECTORY ============ -->
-<section class="block" id="directory">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Every tool, one tap away</h2>
-      <p>All free, all on your device. Links can also open a tool pre-set — for example
-      <span class="mono">?tool=compress&amp;kb=50</span>,
-      <span class="mono">?tool=passport&amp;size=35x45&amp;kb=50</span>,
-      <span class="mono">?tool=signature&amp;w=300&amp;h=100&amp;kb=20&amp;min=10</span>,
-      <span class="mono">?tool=pdf&amp;target=500kb</span> or
-      <span class="mono">?tool=convert&amp;from=pdf&amp;to=docx</span>,
-      <span class="mono">?tool=ocr</span>,
-      <span class="mono">?tool=video&amp;sub=background</span>, <span class="mono">?tool=video&amp;sub=captions</span> or
-      <span class="mono">?tool=presets</span>.</p>
-    </div>
-    <div class="dir-group">
-      <h3>Applications</h3>
-      <div class="directory">
-        <button class="diritem" type="button" data-goto="pack"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M3 8l9-5 9 5-9 5z"/><path d="m9 15 2 2 4-4"/></svg></span><span class="dmain"><span class="t">Application Pack</span><span class="s">Photo + signature + documents, checked and zipped</span></span><span class="tag">ZIP</span></button>
-        <button class="diritem" type="button" data-goto="passport"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M6.5 20c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg></span><span class="dmain"><span class="t">Passport photo</span><span class="s">Crop, background, name strip, photo sheets</span></span><span class="tag">35 × 45 mm</span></button>
-        <button class="diritem" type="button" data-goto="signature"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3-7 5-10 6-10 1.4 0-.6 8 1 8 1.2 0 2.4-5 4-5 1.4 0 1 4 3 4h4"/><path d="M3 21h18"/></svg></span><span class="dmain"><span class="t">Signature</span><span class="s">Exact pixels, clean background, KB range</span></span><span class="tag">300 × 100 px</span></button>
-      </div>
-    </div>
-    <div class="dir-group">
-      <h3>Images &amp; documents</h3>
-      <div class="directory">
-        <button class="diritem" type="button" data-goto="compress"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="m9 9 3 3 3-3M9 15l3-3 3 3"/></svg></span><span class="dmain"><span class="t">Exact-size compress</span><span class="s">Image to a KB target — or a min–max range</span></span><span class="tag">Exact KB</span></button>
-        <button class="diritem" type="button" data-goto="batch"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 3v18M16 3v18"/></svg></span><span class="dmain"><span class="t">Batch images</span><span class="s">Many photos incl. HEIC, one rule, ZIP out</span></span><span class="tag">HEIC · ZIP</span></button>
-        <button class="diritem" type="button" data-goto="convert"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></span><span class="dmain"><span class="t">Convert image</span><span class="s">JPG · PNG · WebP with quality control</span></span><span class="tag">JPG PNG WebP</span></button>
-        <button class="diritem" type="button" data-goto="fileconv"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 15.5h7M13 13l2.5 2.5L13 18"/></svg></span><span class="dmain"><span class="t">Convert file</span><span class="s">PDF, Word, Excel, PowerPoint, EPUB, SVG, data, subtitles</span></span><span class="tag">PDF DOCX XLSX</span></button>
-        <button class="diritem" type="button" data-goto="pdf"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg></span><span class="dmain"><span class="t">PDF tools</span><span class="s">Merge, pages, sign, reduce, password, stamp, compare, forms</span></span><span class="tag">Merge · Password</span></button>
-      </div>
-    </div>
-    <div class="dir-group">
-      <h3>Privacy &amp; utilities</h3>
-      <div class="directory">
-        <button class="diritem" type="button" data-goto="privacy"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="dmain"><span class="t">Privacy tools</span><span class="s">EXIF/GPS viewer &amp; remover, DPI, redaction</span></span><span class="tag">EXIF · Redact</span></button>
-        <button class="diritem" type="button" data-goto="more"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg></span><span class="dmain"><span class="t">QR · ZIP · Audio</span><span class="s">Codes that never expire, archives, audio studio</span></span><span class="tag">QR · ZIP · MP3</span></button>
-      </div>
-    </div>
-    <div class="dir-group">
-      <h3>Read, watch &amp; edit</h3>
-      <div class="directory">
-        <button class="diritem" type="button" data-goto="ocr"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 9h8M8 13h5"/></svg></span><span class="dmain"><span class="t">OCR text</span><span class="s">Scan or PDF page to editable text, Word or searchable PDF</span></span><span class="tag">English</span></button>
-        <button class="diritem" type="button" data-goto="video"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="dmain"><span class="t">Video tools</span><span class="s">Shrink, custom background, captions from a pasted transcript, GIF &amp; audio</span></span><span class="tag">GIF · SRT</span></button>
-        <button class="diritem" type="button" data-goto="editor"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><span class="dmain"><span class="t">Image editor</span><span class="s">Crop, adjust, watermark, collage, scan straightener</span></span><span class="tag">Collage · Scan</span></button>
-        <button class="diritem" type="button" data-goto="presets"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span class="dmain"><span class="t">Presets &amp; sizes</span><span class="s">Portal rule patterns and ID photo sizes, one tap to apply</span></span><span class="tag">Examples</span></button>
-      </div>
-    </div>
-    <div class="dir-group">
-      <h3>Create &amp; check</h3>
-      <div class="directory">
-        <button class="diritem" type="button" data-goto="resume"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg></span><span class="dmain"><span class="t">CV &amp; cover letter</span><span class="s">Clean templates to PDF or Word, no account</span></span><span class="tag">PDF · DOCX</span></button>
-        <button class="diritem" type="button" data-goto="text"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></svg></span><span class="dmain"><span class="t">Text, subtitles &amp; fonts</span><span class="s">JSON, passwords + strength, SRT/VTT editor, TTF/WOFF/WOFF2</span></span><span class="tag">SRT · WOFF2</span></button>
-        <button class="diritem" type="button" data-goto="checker"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11l2 2 3.5-3.5"/></svg></span><span class="dmain"><span class="t">File checker</span><span class="s">Inspect any file and test it against your portal’s rules</span></span><span class="tag">Pass / fail</span></button>
-        <button class="diritem" type="button" data-goto="pdf"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="dmain"><span class="t">PDF password &amp; more</span><span class="s">Protect/unlock, stamps, compare, form filler, Excel/PowerPoint</span></span><span class="tag">AES-256</span></button>
-      </div>
-    </div>
-    <div class="dir-group">
-      <h3>Design &amp; business</h3>
-      <div class="directory">
-        <button class="diritem" type="button" data-goto="studio"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span class="dmain"><span class="t">Design studio</span><span class="s">Logo maker, meme maker, social media sizes, favicon pack</span></span><span class="tag">PNG · SVG · ICO</span></button>
-        <button class="diritem" type="button" data-goto="business"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="dmain"><span class="t">Business maker</span><span class="s">Bulk certificates, invoices, business cards, flyers, QR menu</span></span><span class="tag">PDF · ZIP</span></button>
-        <button class="diritem" type="button" data-goto="editor" data-gotosub="bgremove"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><span class="dmain"><span class="t">Background remover &amp; restore</span><span class="s">Transparent/white/blue cut-outs, old photo restore, remove small objects</span></span><span class="tag">PNG</span></button>
-        <button class="diritem" type="button" data-goto="video"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span class="dmain"><span class="t">Video shrinker — fast</span><span class="s">Any target size, hardware encoding, GIF, frames, audio</span></span><span class="tag">MP4 · WebM</span></button>
-        <button class="diritem" type="button" data-goto="video" data-gotosub="background"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 20c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg></span><span class="dmain"><span class="t">Custom video background</span><span class="s">Green-screen / plain-wall keying to colour, photo, blur or transparent</span></span><span class="tag">Chroma-key</span></button>
-        <button class="diritem" type="button" data-goto="video" data-gotosub="captions"><span class="dic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h10M7 11h6"/></svg></span><span class="dmain"><span class="t">Caption Studio</span><span class="s">Audio out, paste the transcript, timed captions + SRT or burned-in video</span></span><span class="tag">SRT · VTT</span></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ USE CASES ============ -->
-<section class="block" id="uses">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Built for the forms that reject you</h2>
-      <p>Upload limits are everywhere, and they’re rarely generous. Passovia handles the exact situations that send people searching for help at midnight before a deadline.</p>
-    </div>
-    <div class="uses">
-      <article class="use">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
-        <h3>Visas &amp; passports</h3>
-        <p>Photo must be 35 × 45 mm and under 50 KB? Crop it, cap the size, and submit with confidence.</p>
-        <p class="limit">e.g. photo ≤ 50 KB</p>
-      </article>
-      <article class="use">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5"/></svg>
-        <h3>University applications</h3>
-        <p>Transcripts, certificates and ID scans merged into the one PDF the portal allows, then squeezed under its size limit.</p>
-        <p class="limit">e.g. one PDF ≤ 2 MB</p>
-      </article>
-      <article class="use">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6z"/></svg>
-        <h3>Government services</h3>
-        <p>Tax, licensing and ID portals with decades-old limits — signature at exactly 300 × 100 px, photo under 20 KB.</p>
-        <p class="limit">e.g. signature ≤ 20 KB</p>
-      </article>
-      <article class="use">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M3 13h18"/></svg>
-        <h3>Job applications</h3>
-        <p>Profile photos that fit the applicant-tracking system, and offer letters or consent forms signed without a printer.</p>
-        <p class="limit">e.g. photo ≤ 200 KB · sign the PDF</p>
-      </article>
-      <article class="use">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v14H5z"/><path d="M16 3v4h4M9 12l2 2 4-4"/></svg>
-        <h3>Exams &amp; certifications</h3>
-        <p>Registration photos and signatures that meet the exam board’s pixel and kilobyte rules exactly.</p>
-        <p class="limit">e.g. 600 × 600 px, ≤ 100 KB</p>
-      </article>
-      <article class="use">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
-        <h3>Email attachments</h3>
-        <p>Pull the one page you need out of a long scan, or shrink the whole PDF under a small inbox limit before sending.</p>
-        <p class="limit">e.g. extract p.1 · PDF ≤ 500 KB</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS ============ -->
-<section class="block" id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>How it works</h2>
-      <p>No account, no queue, no “premium” unlock. Three steps, all on your own device.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div>
-        <h3>Add your file</h3>
-        <p>Drag it in, browse, or paste it. The file is read by your browser only — nothing is uploaded to a server, because there is no server.</p>
-      </div></div>
-      <div class="step"><div class="n">2</div><div>
-        <h3>Set the limit you were given</h3>
-        <p>Choose a preset like 50 KB or type the exact number from the portal. For photos and signatures, set the pixel size and frame the crop; for PDFs, merge, arrange or sign the pages first, then reduce to target.</p>
-      </div></div>
-      <div class="step"><div class="n">3</div><div>
-        <h3>Download and upload</h3>
-        <p>Passovia tunes quality (and dimensions only when necessary) to land at or under your target, then hands you the file — no watermark, ever.</p>
-      </div></div>
-    </div>
-
-    <div class="privacy" id="privacy">
-      <div>
-        <h2>Your documents are nobody’s business</h2>
-        <p>Passport photos, signatures and certificates are exactly the files you should never upload to a random website. Passovia was designed so you don’t have to: every tool runs locally in your browser tab.</p>
-        <p>Close the tab and the file is gone. There is nothing for anyone to leak, sell or lose.</p>
-      </div>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>No uploads.</strong> Processing happens on your device, even offline once the page has loaded.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>No accounts or tracking.</strong> No sign-up, no analytics, no cookies following you around.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>No watermark, no limits.</strong> Fit as many files as you need, at full quality.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Honest results.</strong> If a target can’t be reached without destroying the file, Passovia says so instead of faking it.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ POPULAR LIMITS ============ -->
-<section class="block" id="limits">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Popular limits</h2>
-      <p>The rules portals ask for most. Each link opens the right tool already set to that limit — bookmark it, or send it to someone stuck on the same form.</p>
-    </div>
-    <div class="limits">
-      <a href="?tool=compress&amp;kb=20">Photo under <span class="mono">20 KB</span></a>
-      <a href="?tool=compress&amp;kb=50">Photo under <span class="mono">50 KB</span></a>
-      <a href="?tool=compress&amp;kb=100">Photo under <span class="mono">100 KB</span></a>
-      <a href="?tool=compress&amp;kb=200">Photo under <span class="mono">200 KB</span></a>
-      <a href="?tool=passport&amp;size=35x45&amp;kb=50">Passport photo <span class="mono">35 × 45 mm · 50 KB</span></a>
-      <a href="?tool=signature&amp;w=300&amp;h=100&amp;kb=20&amp;min=10">Signature <span class="mono">300 × 100 px · 10–20 KB</span></a>
-      <a href="?tool=pdf&amp;sub=reduce&amp;target=500kb">PDF under <span class="mono">500 KB</span></a>
-      <a href="?tool=pdf&amp;sub=reduce&amp;target=1mb">PDF under <span class="mono">1 MB</span></a>
-      <a href="?tool=convert&amp;from=pdf&amp;to=docx">PDF to Word</a>
-      <a href="?tool=batch">HEIC photos to JPG</a>
-    </div>
-  </div>
-</section>
-
 <!-- ============ SUPPORT ============ -->
-<section class="block" id="support">
+<section class="block slim" id="support">
   <div class="wrap">
-    <div class="support-grid">
-      <div class="support-card">
-        <h2>Support Passovia</h2>
-        <p data-i18n="supportLine">Passovia is free. If it saved you time, you can support it via Telebirr.</p>
-        <div class="telebirr">
-          <span class="mono" id="telebirrNumber">Telebirr: 0978097201</span>
-          <button class="btn small" type="button" id="copyTelebirr">Copy number</button>
-        </div>
-        <p class="hint" id="copyTelebirrHint" role="status" aria-live="polite">Every tool stays free either way — no watermarks, no locked features, no account.</p>
-        <p class="hint">Tip: add Passovia to your home screen (browser menu → “Install app” / “Add to Home Screen”) and save it for offline use, so it opens like an app even without data.</p>
+    <div class="support-card slim-card">
+      <h2>Support Passovia</h2>
+      <p data-i18n="supportLine">Free forever. Support via Telebirr if it helped.</p>
+      <div class="telebirr">
+        <span class="mono" id="telebirrNumber">Telebirr: 0978097201</span>
+        <button class="btn small" type="button" id="copyTelebirr">Copy</button>
       </div>
-      <div class="support-card">
-        <h2>Passovia Pro <span class="badge">coming soon</span></h2>
-        <p>We’re preparing an optional Pro tier for heavy users — things like larger batch jobs and priority new tools. Nothing is for sale yet, and there’s no checkout to fall for: when Pro launches, it will be announced here and paid through a method we name on this page.</p>
-        <ul class="prolist">
-          <li>All current tools stay free, unlimited and watermark-free</li>
-          <li>Pro would add convenience, never remove free features</li>
-          <li>Files still never leave your device</li>
-        </ul>
-        <a class="btn" href="https://github.com/hundesatesfa-debug/Fitovia-/issues" target="_blank" rel="noopener noreferrer">Tell us what Pro should include</a>
-      </div>
+      <p class="hint" id="copyTelebirrHint" role="status" aria-live="polite"></p>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="block" id="faq">
+<section class="block slim" id="faq">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Questions, answered</h2>
-    </div>
+    <details class="faq-all"><summary>FAQ</summary>
     <details>
       <summary>How fast is the video shrinker, and what sizes can it hit?</summary>
       <p>Any target: presets from 1 MB to 100 MB, or type your own in KB or MB. For MP4/MOV clips in a browser with WebCodecs (Chrome, Edge, recent Safari), Passovia uses your device’s hardware H.264 encoder — typically several times faster than real time, with progress, speed and a cancel button. Other formats record in real time and come out as WebM or MP4 depending on the browser. If a target is unrealistically small for the clip’s length, Passovia warns you and suggests the smallest sensible size instead of silently producing mush.</p>
@@ -4497,62 +4323,22 @@ Injera firfir | 250</textarea></div>
       <summary>Is my CV stored anywhere?</summary>
       <p>No. The CV builder keeps everything in the open tab: nothing is uploaded, saved to an account, or stored on the device. Reload the page and the form is empty — download the PDF or Word file to keep your CV. The same applies to the text utilities: hashes and passwords are generated locally and never stored or sent.</p>
     </details>
+  </details>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Passovia home">
-          <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 14V6a2 2 0 0 1 2-2h8M26 4h8a2 2 0 0 1 2 2v8M36 26v8a2 2 0 0 1-2 2h-8M14 36H6a2 2 0 0 1-2-2v-8" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/><path d="M13.5 20.5l4.5 4.5 8.5-9.5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Passovia
-        </a>
-        <p>Make any file pass the upload limit. Free photo, signature, PDF and conversion tools that run entirely in your browser.</p>
-      </div>
-      <nav class="footer-col" aria-label="Tools">
-        <h3>Tools</h3>
-        <ul>
-          <li><a href="#tools" data-goto="pack">Application Pack</a></li>
-          <li><a href="#tools" data-goto="compress">Exact-size compress</a></li>
-          <li><a href="#tools" data-goto="passport">Passport photo</a></li>
-          <li><a href="#tools" data-goto="signature">Signature</a></li>
-          <li><a href="#tools" data-goto="pdf">PDF tools</a></li>
-          <li><a href="#tools" data-goto="fileconv">Convert file</a></li>
-          <li><a href="#tools" data-goto="ocr">OCR text</a></li>
-          <li><a href="#tools" data-goto="video">Video tools</a></li>
-          <li><a href="#tools" data-goto="resume">CV builder</a></li>
-          <li><a href="#tools" data-goto="checker">File checker</a></li>
-          <li><a href="#tools" data-goto="studio">Design studio</a></li>
-          <li><a href="#tools" data-goto="business">Business maker</a></li>
-          <li><a href="#directory">All tools</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Company">
-        <h3>Company</h3>
-        <ul>
-          <li><button type="button" data-dialog="aboutDialog">About</button></li>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#limits">Popular limits</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#support">Support Passovia</a></li>
-          <li><a href="https://github.com/hundesatesfa-debug/Fitovia-/issues" target="_blank" rel="noopener noreferrer">Feedback</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Legal">
-        <h3>Legal</h3>
-        <ul>
-          <li><button type="button" data-dialog="privacyDialog">Privacy</button></li>
-          <li><button type="button" data-dialog="termsDialog">Terms</button></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="footer-base">
-      <span>Passovia — independent, and not affiliated with any government, university or employer. Always check the official rules for your application.</span>
-      <span class="spacer"></span>
-      <span>Files never leave your device.</span>
-    </div>
+  <div class="wrap footer-slim">
+    <span><strong>Passovia</strong> · Files stay on your device.</span>
+    <nav aria-label="Footer">
+      <button type="button" data-dialog="aboutDialog">About</button>
+      <button type="button" data-dialog="privacyDialog">Privacy</button>
+      <button type="button" data-dialog="termsDialog">Terms</button>
+      <a href="#faq">FAQ</a>
+      <a href="#support">Support</a>
+      <a href="https://github.com/hundesatesfa-debug/Fitovia-/issues" target="_blank" rel="noopener noreferrer">Feedback</a>
+    </nav>
   </div>
 </footer>
 
@@ -4681,7 +4467,7 @@ function showResult(prefix, opts){
   // opts: blob, imgUrl(optional), origSize, w, h, badge, over, note, filename, dimLabel
   var box = $(prefix + "Result"); box.classList.add("show");
   var badge = $(prefix + "Badge");
-  badge.textContent = opts.badge || "";
+  badge.textContent = opts.over ? (opts.badge || "") : ("Done ✓" + (opts.badge ? " · " + opts.badge.replace(/\s*✓\s*$/,"") : ""));
   badge.className = "badge" + (opts.over ? " over" : "");
   badge.style.display = opts.badge ? "" : "none";
   var img = $(prefix + "ResultImg");
@@ -4690,12 +4476,12 @@ function showResult(prefix, opts){
   $(prefix + "StatNew").textContent = fmtBytes(opts.blob.size);
   var dim = $(prefix + "StatDim");
   if(dim) dim.textContent = opts.dimLabel || (opts.w + " × " + opts.h);
-  $(prefix + "Note").textContent = opts.note || "";
+  var _note = opts.note || ""; var _cut = _note.indexOf(". "); if(_cut > 0 && _note.length > 110) _note = _note.slice(0, _cut + 1); $(prefix + "Note").textContent = _note;
   var dl = $(prefix + "Download");
   if(dl.dataset.url) URL.revokeObjectURL(dl.dataset.url);
   var url = URL.createObjectURL(opts.blob);
   dl.dataset.url = url; dl.href = url; dl.download = opts.filename;
-  box.scrollIntoView({behavior:"smooth", block:"nearest"});
+  box.scrollIntoView({behavior:"smooth", block:"nearest"}); if(window.__stickyDl) window.__stickyDl(dl, opts);
 }
 function busy(btn, on, label){
   if(on){ btn.dataset.label = btn.textContent; btn.textContent = label || "Working…"; btn.disabled = true; }
@@ -4912,7 +4698,10 @@ function compSetTarget(kb, fromChip){
   if(fromChip) $("cCustom").value = "";
 }
 document.querySelectorAll("#cChips .chip").forEach(function(ch){
-  ch.addEventListener("click", function(){ compSetTarget(parseInt(ch.dataset.kb, 10), true); });
+  ch.addEventListener("click", function(){
+    compSetTarget(parseInt(ch.dataset.kb, 10), true);
+    if(comp.data) setTimeout(function(){ $("cGo").click(); }, 60);
+  });
 });
 $("cCustom").addEventListener("input", function(){
   var v = parseFloat($("cCustom").value);
@@ -4930,6 +4719,7 @@ async function compLoad(file){
     $("cFacts").textContent = fmtBytes(file.size) + " · " + data.width + " × " + data.height + " px";
     $("cDrop").hidden = true; $("cPreview").hidden = false;
     $("cGo").disabled = false;
+    setTimeout(function(){ if(comp.data && !$("cGo").disabled) $("cGo").click(); }, 60);
     if(data.capped) setStatus($("cStatus"), "info", "Very large image", "Passovia will work at up to 6000 px on the longest side to keep your browser responsive.");
   }catch(e){
     setStatus($("cStatus"), "error", "Couldn’t open that file", e.message);
@@ -5332,6 +5122,7 @@ async function convLoad(file){
     $("vFacts").textContent = fmtBytes(file.size) + " · " + data.width + " × " + data.height + " px";
     $("vDrop").hidden = true; $("vPreview").hidden = false;
     $("vGo").disabled = false;
+    setTimeout(function(){ if(!$("vGo").disabled) $("vGo").click(); }, 60);
   }catch(e){ setStatus($("vStatus"), "error", "Couldn’t open that file", e.message); }
 }
 wireDrop($("vDrop"), $("vFile"), convLoad);
@@ -18907,6 +18698,414 @@ window.__passoviaVideo = {
   }
 })();
 </script>
+<script>
+"use strict";
+/* ===== Simple-first layer: one drop zone, recent/favorites,
+   More options, sticky Download, short labels in 9 languages. ===== */
+(function(){
+var SIMPLE = {
+ en:{title:'Drop a file. <span class="pass">Done.</span>',lede:"Free. No sign-up. Files stay on your device.",
+  drop:"Drop any file",sub:"Photo · PDF · Video · Audio · Document",choose:"Choose file",sample:"Try sample",
+  other:"Other file",recent:"Recent",fav:"Favorite",more:"More options",less:"Less options",download:"Download",search:"Search tools",
+  acts:{compress50:"Compress to 50 KB",passport:"Passport photo",signature:"Signature",convert:"Convert",
+   bg:"Remove background",ocr:"Scan to text",check:"Check file",shrinkPdf:"Shrink PDF",merge:"Merge PDF",
+   pages:"PDF pages",sign:"Sign PDF",shrinkVideo:"Shrink to 16 MB",captions:"Captions",background:"Change background",
+   audio:"Trim / MP3",zip:"Open ZIP",subtitles:"Subtitles",font:"Convert font",batch:"Compress all",pack:"Application pack"}},
+ am:{title:'ፋይል ይጣሉ። <span class="pass">ተጠናቋል።</span>',lede:"ነፃ። ምዝገባ የለም። ፋይሎች በመሣሪያዎ ላይ ይቆያሉ።",
+  drop:"ማንኛውንም ፋይል ይጣሉ",sub:"ፎቶ · PDF · ቪዲዮ · ድምጽ · ሰነድ",choose:"ፋይል ይምረጡ",sample:"ናሙና ይሞክሩ",
+  other:"ሌላ ፋይል",recent:"የቅርብ ጊዜ",fav:"ተወዳጅ",more:"ተጨማሪ አማራጮች",less:"ያነሱ አማራጮች",download:"አውርድ",search:"መሣሪያ ይፈልጉ",
+  acts:{compress50:"ወደ 50 KB መጭመቅ",passport:"የፓስፖርት ፎቶ",signature:"ፊርማ",convert:"መቀየር",bg:"ጀርባ ማስወገድ",
+   ocr:"ወደ ጽሑፍ መቃኘት",check:"ፋይል ማረጋገጥ",shrinkPdf:"PDF መቀነስ",merge:"PDF ማዋሃድ",pages:"የPDF ገጾች",
+   sign:"PDF መፈረም",shrinkVideo:"ወደ 16 MB መቀነስ",captions:"የትርጉም ጽሑፍ",background:"ጀርባ መቀየር",
+   audio:"መቁረጥ / MP3",zip:"ZIP መክፈት",subtitles:"የትርጉም ጽሑፍ",font:"ቅርጸ ቁምፊ መቀየር",batch:"ሁሉንም መጭመቅ",pack:"የማመልከቻ ጥቅል"}},
+ om:{title:'Faayila darbi. <span class="pass">Xumurame.</span>',lede:"Bilisa. Galmaa'uun hin jiru. Faayilonni meeshaa kee irratti hafu.",
+  drop:"Faayila kamiyyuu darbi",sub:"Suuraa · PDF · Viidiyoo · Sagalee · Sanada",choose:"Faayila filadhu",sample:"Fakkeenya yaali",
+  other:"Faayila biraa",recent:"Dhiyoo",fav:"Jaallatamaa",more:"Filannoo dabalataa",less:"Filannoo xiqqaa",download:"Buufadhu",search:"Meeshaa barbaadi",
+  acts:{compress50:"Gara 50 KB cuunfi",passport:"Suuraa paaspoortii",signature:"Mallattoo",convert:"Jijjiiri",bg:"Duubee balleessi",
+   ocr:"Gara barreeffamaatti",check:"Faayila mirkaneessi",shrinkPdf:"PDF xiqqeessi",merge:"PDF walitti maki",pages:"Fuulota PDF",
+   sign:"PDF mallatteessi",shrinkVideo:"Gara 16 MB xiqqeessi",captions:"Barreeffama hiikkaa",background:"Duubee jijjiiri",
+   audio:"Muri / MP3",zip:"ZIP bani",subtitles:"Barreeffama hiikkaa",font:"Qubee jijjiiri",batch:"Hunda cuunfi",pack:"Paakeejii iyyannoo"}},
+ es:{title:'Suelta un archivo. <span class="pass">Listo.</span>',lede:"Gratis. Sin registro. Tus archivos no salen de tu dispositivo.",
+  drop:"Suelta cualquier archivo",sub:"Foto · PDF · Vídeo · Audio · Documento",choose:"Elegir archivo",sample:"Probar ejemplo",
+  other:"Otro archivo",recent:"Recientes",fav:"Favorito",more:"Más opciones",less:"Menos opciones",download:"Descargar",search:"Buscar herramientas",
+  acts:{compress50:"Comprimir a 50 KB",passport:"Foto de pasaporte",signature:"Firma",convert:"Convertir",bg:"Quitar fondo",
+   ocr:"Escanear a texto",check:"Comprobar archivo",shrinkPdf:"Reducir PDF",merge:"Combinar PDF",pages:"Páginas PDF",
+   sign:"Firmar PDF",shrinkVideo:"Reducir a 16 MB",captions:"Subtítulos",background:"Cambiar fondo",
+   audio:"Recortar / MP3",zip:"Abrir ZIP",subtitles:"Subtítulos",font:"Convertir fuente",batch:"Comprimir todo",pack:"Pack de solicitud"}},
+ fr:{title:'Déposez un fichier. <span class="pass">Terminé.</span>',lede:"Gratuit. Sans inscription. Vos fichiers restent sur votre appareil.",
+  drop:"Déposez n'importe quel fichier",sub:"Photo · PDF · Vidéo · Audio · Document",choose:"Choisir un fichier",sample:"Essayer un exemple",
+  other:"Autre fichier",recent:"Récents",fav:"Favori",more:"Plus d'options",less:"Moins d'options",download:"Télécharger",search:"Rechercher un outil",
+  acts:{compress50:"Compresser à 50 KB",passport:"Photo d'identité",signature:"Signature",convert:"Convertir",bg:"Supprimer le fond",
+   ocr:"Scanner en texte",check:"Vérifier le fichier",shrinkPdf:"Réduire le PDF",merge:"Fusionner PDF",pages:"Pages PDF",
+   sign:"Signer le PDF",shrinkVideo:"Réduire à 16 MB",captions:"Sous-titres",background:"Changer le fond",
+   audio:"Couper / MP3",zip:"Ouvrir le ZIP",subtitles:"Sous-titres",font:"Convertir la police",batch:"Tout compresser",pack:"Pack de candidature"}},
+ zh:{title:'拖入文件。<span class="pass">完成。</span>',lede:"免费。无需注册。文件不离开你的设备。",
+  drop:"拖入任意文件",sub:"照片 · PDF · 视频 · 音频 · 文档",choose:"选择文件",sample:"试用示例",
+  other:"其他文件",recent:"最近",fav:"收藏",more:"更多选项",less:"收起选项",download:"下载",search:"搜索工具",
+  acts:{compress50:"压缩到 50 KB",passport:"护照照片",signature:"签名",convert:"转换",bg:"去除背景",
+   ocr:"扫描转文字",check:"检查文件",shrinkPdf:"缩小 PDF",merge:"合并 PDF",pages:"PDF 页面",
+   sign:"签署 PDF",shrinkVideo:"缩小到 16 MB",captions:"字幕",background:"更换背景",
+   audio:"剪辑 / MP3",zip:"打开 ZIP",subtitles:"字幕",font:"转换字体",batch:"全部压缩",pack:"申请资料包"}},
+ pt:{title:'Solte um ficheiro. <span class="pass">Pronto.</span>',lede:"Grátis. Sem registo. Os ficheiros ficam no seu dispositivo.",
+  drop:"Solte qualquer ficheiro",sub:"Foto · PDF · Vídeo · Áudio · Documento",choose:"Escolher ficheiro",sample:"Testar exemplo",
+  other:"Outro ficheiro",recent:"Recentes",fav:"Favorito",more:"Mais opções",less:"Menos opções",download:"Baixar",search:"Procurar ferramentas",
+  acts:{compress50:"Comprimir para 50 KB",passport:"Foto de passaporte",signature:"Assinatura",convert:"Converter",bg:"Remover fundo",
+   ocr:"Digitalizar para texto",check:"Verificar ficheiro",shrinkPdf:"Reduzir PDF",merge:"Juntar PDF",pages:"Páginas PDF",
+   sign:"Assinar PDF",shrinkVideo:"Reduzir para 16 MB",captions:"Legendas",background:"Mudar fundo",
+   audio:"Cortar / MP3",zip:"Abrir ZIP",subtitles:"Legendas",font:"Converter fonte",batch:"Comprimir tudo",pack:"Pack de candidatura"}},
+ ru:{title:'Перетащите файл. <span class="pass">Готово.</span>',lede:"Бесплатно. Без регистрации. Файлы остаются на вашем устройстве.",
+  drop:"Перетащите любой файл",sub:"Фото · PDF · Видео · Аудио · Документ",choose:"Выбрать файл",sample:"Попробовать пример",
+  other:"Другой файл",recent:"Недавние",fav:"Избранное",more:"Ещё параметры",less:"Скрыть параметры",download:"Скачать",search:"Найти инструмент",
+  acts:{compress50:"Сжать до 50 КБ",passport:"Фото на паспорт",signature:"Подпись",convert:"Конвертировать",bg:"Убрать фон",
+   ocr:"Скан в текст",check:"Проверить файл",shrinkPdf:"Уменьшить PDF",merge:"Объединить PDF",pages:"Страницы PDF",
+   sign:"Подписать PDF",shrinkVideo:"Сжать до 16 МБ",captions:"Субтитры",background:"Сменить фон",
+   audio:"Обрезать / MP3",zip:"Открыть ZIP",subtitles:"Субтитры",font:"Конвертировать шрифт",batch:"Сжать всё",pack:"Пакет заявления"}},
+ ar:{title:'أسقط ملفًا. <span class="pass">تم.</span>',lede:"مجاني. بدون تسجيل. ملفاتك تبقى على جهازك.",
+  drop:"أسقط أي ملف",sub:"صورة · PDF · فيديو · صوت · مستند",choose:"اختر ملفًا",sample:"جرّب مثالًا",
+  other:"ملف آخر",recent:"الأخيرة",fav:"المفضلة",more:"خيارات إضافية",less:"خيارات أقل",download:"تنزيل",search:"ابحث عن أداة",
+  acts:{compress50:"اضغط إلى 50 KB",passport:"صورة جواز السفر",signature:"التوقيع",convert:"تحويل",bg:"إزالة الخلفية",
+   ocr:"مسح إلى نص",check:"فحص الملف",shrinkPdf:"تقليص PDF",merge:"دمج PDF",pages:"صفحات PDF",
+   sign:"توقيع PDF",shrinkVideo:"تقليص إلى 16 MB",captions:"الترجمة",background:"تغيير الخلفية",
+   audio:"قص / MP3",zip:"فتح ZIP",subtitles:"الترجمة",font:"تحويل الخط",batch:"ضغط الكل",pack:"حزمة الطلب"}}
+};
+var lang = "en";
+function L(){ return SIMPLE[lang] || SIMPLE.en; }
+function $(id){ return document.getElementById(id); }
+
+/* ---------- universal drop zone ---------- */
+var uniFiles = [];
+function extOf(f){ var m = /\.([a-z0-9]+)$/i.exec(f.name || ""); return m ? m[1].toLowerCase() : ""; }
+function kindOf(f){
+  var e = extOf(f), t = f.type || "";
+  if(t.indexOf("image/") === 0 || ["heic","heif","jpg","jpeg","png","webp","gif","bmp","svg"].indexOf(e) >= 0) return "image";
+  if(t === "application/pdf" || e === "pdf") return "pdf";
+  if(t.indexOf("video/") === 0 || ["mp4","mov","webm","mkv","avi"].indexOf(e) >= 0) return "video";
+  if(t.indexOf("audio/") === 0 || ["mp3","wav","ogg","m4a","aac","flac"].indexOf(e) >= 0) return "audio";
+  if(e === "zip") return "zip";
+  if(e === "srt" || e === "vtt") return "subtitles";
+  if(["ttf","otf","woff","woff2"].indexOf(e) >= 0) return "font";
+  return "doc";
+}
+var ROUTES = {
+ compress50:{tool:"compress",input:"cFile"},
+ passport:{tool:"passport",input:"pFile"},
+ signature:{tool:"signature",input:"sFile"},
+ convert:{tool:"convert",input:"vFile"},
+ bg:{tool:"editor",sub:"bgremove",input:"bgFile"},
+ ocr:{tool:"ocr",input:"ocFile"},
+ check:{tool:"checker",input:"ckFile"},
+ pack:{tool:"pack",input:"pkPhotoFile"},
+ shrinkPdf:{tool:"pdf",sub:"reduce",input:"dFile"},
+ merge:{tool:"pdf",sub:"merge",input:"mgFile"},
+ pages:{tool:"pdf",sub:"pages",input:"pgFile"},
+ sign:{tool:"pdf",sub:"sign",input:"sgFile"},
+ shrinkVideo:{tool:"video",sub:"shrink",input:"vdFile",preset:function(){
+   if($("vdTargetVal")) $("vdTargetVal").value = 16;
+   if($("vdTargetUnit")) $("vdTargetUnit").value = "MB"; }},
+ captions:{tool:"video",sub:"captions",input:"capFile"},
+ background:{tool:"video",sub:"background",input:"vbFile"},
+ audio:{tool:"more",sub:"audio",input:"auFile"},
+ zip:{tool:"more",sub:"zip",input:"zxFile"},
+ subtitles:{tool:"text",sub:"subtitles",input:"sbFile"},
+ font:{tool:"text",sub:"fonts",input:"ftFile"},
+ batch:{tool:"batch",input:"btFiles"},
+ convertFile:{tool:"fileconv",input:"fcFile"}
+};
+function actionsFor(files){
+  if(files.length > 1){
+    var kinds = files.map(kindOf);
+    if(kinds.every(function(k){ return k === "image"; }))
+      return ["batch","merge","convertFile"];
+    if(kinds.every(function(k){ return k === "pdf" || k === "image"; }))
+      return ["merge","shrinkPdf","convertFile"];
+    return ["convertFile","check"];
+  }
+  switch(kindOf(files[0])){
+    case "image": return ["compress50","passport","signature","convert","bg","ocr","pack","check"];
+    case "pdf": return ["shrinkPdf","merge","pages","sign","convertFile","ocr","check"];
+    case "video": return ["shrinkVideo","captions","background","check"];
+    case "audio": return ["audio","check"];
+    case "zip": return ["zip","check"];
+    case "subtitles": return ["subtitles","convertFile"];
+    case "font": return ["font","check"];
+    default: return ["convertFile","check"];
+  }
+}
+function actLabel(key){
+  if(key === "convertFile") return L().acts.convert;
+  return L().acts[key] || SIMPLE.en.acts[key] || key;
+}
+function renderActions(){
+  var box = $("uniActions"); if(!box) return;
+  box.innerHTML = "";
+  actionsFor(uniFiles).forEach(function(key, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = actLabel(key);
+    if(i === 0) b.className = "primary";
+    b.addEventListener("click", function(){ route(key); });
+    box.appendChild(b);
+  });
+}
+function route(key){
+  var r = ROUTES[key]; if(!r) return;
+  if(typeof selectTool === "function") selectTool(r.tool);
+  if(r.sub && typeof selectSub === "function") selectSub(r.sub);
+  if(r.preset) r.preset();
+  recordRecent(r.tool);
+  var input = $(r.input);
+  if(input && uniFiles.length){
+    try{
+      var dt = new DataTransfer();
+      uniFiles.forEach(function(f){ dt.items.add(f); });
+      input.files = dt.files;
+      input.dispatchEvent(new Event("change", {bubbles:true}));
+    }catch(e){ /* user can still pick the file in the tool */ }
+  }
+  var tools = $("tools");
+  if(tools) tools.scrollIntoView({behavior:"smooth"});
+}
+function handleFiles(files){
+  if(!files || !files.length) return;
+  uniFiles = Array.prototype.slice.call(files);
+  var total = uniFiles.reduce(function(a,f){ return a + f.size; }, 0);
+  $("uniFileName").textContent = uniFiles.length > 1
+    ? uniFiles.length + " files · " + fmtBytes(total)
+    : uniFiles[0].name + " · " + fmtBytes(total);
+  $("uniDrop").hidden = true;
+  $("uniResult").hidden = false;
+  renderActions();
+  var first = $("uniActions").querySelector("button");
+  if(first) first.focus();
+}
+var uniDrop = $("uniDrop"), uniFile = $("uniFile");
+if(uniDrop && uniFile){
+  uniDrop.addEventListener("click", function(e){
+    if(e.target.closest("button")) return;
+    uniFile.click();
+  });
+  ["dragenter","dragover"].forEach(function(ev){
+    uniDrop.addEventListener(ev, function(e){ e.preventDefault(); uniDrop.classList.add("drag"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    uniDrop.addEventListener(ev, function(e){ e.preventDefault(); uniDrop.classList.remove("drag"); });
+  });
+  uniDrop.addEventListener("drop", function(e){
+    if(e.dataTransfer && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+  uniFile.addEventListener("change", function(){
+    handleFiles(uniFile.files); uniFile.value = "";
+  });
+  $("uniChoose").addEventListener("click", function(){ uniFile.click(); });
+  $("uniSample").addEventListener("click", function(){
+    if(typeof selectTool === "function") selectTool("compress");
+    recordRecent("compress");
+    $("tools").scrollIntoView({behavior:"smooth"});
+    if($("cSample")) $("cSample").click();
+  });
+  $("uniReset").addEventListener("click", function(){
+    uniFiles = [];
+    $("uniResult").hidden = true;
+    $("uniDrop").hidden = false;
+  });
+}
+
+/* ---------- recent + favorites ---------- */
+function store(key, val){
+  try{
+    if(val === undefined) return JSON.parse(localStorage.getItem(key) || "[]");
+    localStorage.setItem(key, JSON.stringify(val));
+  }catch(e){ return []; }
+}
+function toolLabel(tool){
+  var t = document.querySelector('.tab[data-tool="' + tool + '"]');
+  return t ? t.textContent.trim() : tool;
+}
+function recordRecent(tool){
+  var r = store("passovia-recent").filter(function(x){ return x !== tool; });
+  r.unshift(tool); store("passovia-recent", r.slice(0, 4));
+  renderRecent();
+}
+function renderRecent(){
+  var row = $("recentRow"); if(!row) return;
+  var recent = store("passovia-recent"), favs = store("passovia-favs");
+  row.innerHTML = "";
+  if(!recent.length && !favs.length){ row.hidden = true; return; }
+  row.hidden = false;
+  function chip(tool, star){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = (star ? "★ " : "") + toolLabel(tool);
+    b.addEventListener("click", function(){
+      if(typeof selectTool === "function") selectTool(tool);
+      recordRecent(tool);
+      $("tools").scrollIntoView({behavior:"smooth"});
+    });
+    row.appendChild(b);
+  }
+  if(favs.length){
+    var lab = document.createElement("span"); lab.className = "rlab";
+    lab.textContent = L().fav; row.appendChild(lab);
+    favs.forEach(function(t){ chip(t, true); });
+  }
+  var rest = recent.filter(function(t){ return favs.indexOf(t) < 0; });
+  if(rest.length){
+    var lab2 = document.createElement("span"); lab2.className = "rlab";
+    lab2.textContent = L().recent; row.appendChild(lab2);
+    rest.forEach(function(t){ chip(t, false); });
+  }
+  var cur = (typeof activeTool !== "undefined") ? activeTool : "compress";
+  var favBtn = document.createElement("button");
+  favBtn.type = "button";
+  favBtn.textContent = (favs.indexOf(cur) >= 0 ? "★ " : "☆ ") + L().fav;
+  favBtn.setAttribute("aria-pressed", favs.indexOf(cur) >= 0 ? "true" : "false");
+  favBtn.addEventListener("click", function(){
+    var f = store("passovia-favs");
+    if(f.indexOf(cur) >= 0) f = f.filter(function(x){ return x !== cur; });
+    else f.unshift(cur);
+    store("passovia-favs", f.slice(0, 6));
+    renderRecent();
+  });
+  row.appendChild(favBtn);
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ recordRecent(t.dataset.tool); });
+});
+renderRecent();
+
+/* ---------- More options per panel ---------- */
+document.querySelectorAll(".panel").forEach(function(panel){
+  panel.querySelectorAll(".field").forEach(function(f){
+    var lab = f.querySelector("label,.flabel");
+    if(lab && /optional/i.test(lab.textContent)) f.classList.add("adv-field");
+  });
+  var hasExtra = panel.querySelector(".hint:not([role='status']), .notice:not(#fcWarn), .adv-field");
+  if(!hasExtra) return;
+  var head = panel.querySelector(".panel-head");
+  if(!head) return;
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.className = "linkbtn more-toggle";
+  btn.textContent = L().more;
+  btn.setAttribute("aria-expanded", "false");
+  btn.addEventListener("click", function(){
+    var on = panel.classList.toggle("show-more");
+    btn.textContent = on ? L().less : L().more;
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+  });
+  head.appendChild(btn);
+});
+
+/* ---------- sticky Download ---------- */
+var sticky = document.createElement("div");
+sticky.id = "stickyDl"; sticky.hidden = true;
+sticky.innerHTML = '<span class="sd-text">Done ✓</span><span class="sd-size"></span>' +
+  '<a class="btn primary" href="#">Download</a>' +
+  '<button type="button" class="sd-close" aria-label="Close">×</button>';
+document.body.appendChild(sticky);
+var stickyLink = sticky.querySelector("a");
+sticky.querySelector(".sd-close").addEventListener("click", function(){ sticky.hidden = true; });
+window.__stickyDl = function(dl, opts){
+  if(!dl || !dl.href) return;
+  stickyLink.href = dl.href;
+  stickyLink.download = dl.download || "";
+  stickyLink.textContent = L().download;
+  sticky.querySelector(".sd-size").textContent =
+    (opts && opts.origSize ? fmtBytes(opts.origSize) + " → " : "") +
+    (opts && opts.blob ? fmtBytes(opts.blob.size) : "");
+  sticky.hidden = false;
+};
+var lastStickyHref = "";
+new MutationObserver(function(){
+  var shown = document.querySelectorAll(".result.show a[download]");
+  for(var i = shown.length - 1; i >= 0; i--){
+    var a = shown[i];
+    if(a.href && a.href !== lastStickyHref && a.offsetParent !== null){
+      lastStickyHref = a.href;
+      window.__stickyDl(a, null);
+      break;
+    }
+  }
+}).observe(document.body, {subtree:true, attributes:true, attributeFilter:["class","href"]});
+
+/* ---------- compress: re-run on custom size / format ---------- */
+var rerunTimer = null;
+function rerunCompress(){
+  clearTimeout(rerunTimer);
+  rerunTimer = setTimeout(function(){
+    if(typeof comp !== "undefined" && comp.data && $("cGo") && !$("cGo").disabled)
+      $("cGo").click();
+  }, 500);
+}
+if($("cCustom")) $("cCustom").addEventListener("change", rerunCompress);
+if($("cFormat")) $("cFormat").addEventListener("change", rerunCompress);
+
+/* ---------- short search hint ---------- */
+if($("toolSearch")) $("toolSearch").addEventListener("input", function(){
+  var hint = $("toolSearchHint");
+  if(hint && hint.textContent) hint.textContent =
+    $("toolSearch").value.trim() && document.querySelector('.tab:not([style*="none"])')
+      ? "" : "No match. Try pdf, photo, qr.";
+});
+
+
+/* ---------- advanced fields behind More options ---------- */
+["cCustom","cFormat","cMin","pTarget","pFormat","pMin","pBgMode","sW","sBg","sTarget","sFormat","sMin",
+ "vQuality","vWidth","vdQuality","vdWidth","vdFps","vdAudio"].forEach(function(id){
+  var el = $(id); if(!el) return;
+  var wrap = el.closest(".row") || el.closest(".unit-input") || el.closest(".field");
+  if(wrap) wrap.classList.add("adv-field");
+});
+/* ---------- one starting point: panel opens on choice ---------- */
+(function(){
+  var hasTool = false;
+  try{ hasTool = !!new URLSearchParams(window.location.search).get("tool"); }catch(e){}
+  if(!hasTool){
+    document.body.classList.add("no-tool");
+    document.querySelectorAll(".tab").forEach(function(t){
+      t.setAttribute("aria-selected","false"); t.tabIndex = 0;
+    });
+  }
+  try{
+    var q = new URLSearchParams(window.location.search);
+    if(q.get("kb") || q.get("min") || q.get("w") || q.get("target")){
+      var ap = document.querySelector(".panel:not([hidden])");
+      if(ap) ap.classList.add("show-more");
+    }
+  }catch(e){}
+  if(typeof selectTool === "function"){
+    var origSelect = selectTool;
+    selectTool = function(name, focus){
+      document.body.classList.remove("no-tool");
+      return origSelect(name, focus);
+    };
+  }
+})();
+
+/* ---------- language ---------- */
+function applySimple(next){
+  lang = SIMPLE[next] ? next : "en";
+  var d = L();
+  var h1 = document.querySelector(".hero h1");
+  var lede = document.querySelector(".hero .lede");
+  if(h1) h1.innerHTML = d.title;
+  if(lede) lede.textContent = d.lede;
+  if($("uniBig")) $("uniBig").textContent = d.drop;
+  if($("uniSub")) $("uniSub").textContent = d.sub;
+  if($("uniChoose")) $("uniChoose").textContent = d.choose;
+  if($("uniSample")) $("uniSample").textContent = d.sample;
+  if($("uniReset")) $("uniReset").textContent = d.other;
+  if($("toolSearch")) $("toolSearch").placeholder = d.search;
+  document.querySelectorAll(".more-toggle").forEach(function(b){
+    var panel = b.closest(".panel");
+    b.textContent = panel && panel.classList.contains("show-more") ? d.less : d.more;
+  });
+  if(uniFiles.length) renderActions();
+  renderRecent();
+}
+var sel = $("langSelect");
+if(sel) sel.addEventListener("change", function(){ applySimple(sel.value); });
+})();
+</script>
+
 <script>
 (function(){
   var deferredInstall=null;
